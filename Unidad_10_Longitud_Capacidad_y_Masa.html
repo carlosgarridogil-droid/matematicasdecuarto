@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longitud, Capacidad y Masa - 4º Primaria (Andalucía)</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 { color: #006064; font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #00838f; }
+        .pantalla {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 850px;
+            margin: 0 auto;
+            animation: aparecer 0.5s ease-in-out;
+        }
+        .pantalla.activa { display: flex; }
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-amarillo {
+            background-color: #fffde7;
+            border: 5px solid #fbc02d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            box-shadow: 0px 8px 20px rgba(251, 192, 45, 0.4);
+            margin-bottom: 20px;
+        }
+        .contenedor-titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .etiqueta-visual {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            border: 3px solid #f44336;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        .etiqueta-visual.derecha { transform: rotate(5deg); color: #1976d2; border-color: #2196f3; }
+        .titulo-principal {
+            font-size: 40px;
+            font-weight: 900;
+            color: white;
+            text-shadow: -3px -3px 0 #00838f, 3px -3px 0 #00838f, -3px 3px 0 #00838f, 3px 3px 0 #00838f, 4px 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .curriculo-box {
+            background-color: white;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.05);
+        }
+        .curriculo-box h3 { color: #e65100; margin-top: 0; font-size: 17px; margin-bottom: 4px;}
+        .curriculo-box p { font-size: 14px; color: #555; line-height: 1.4; margin-top: 0; margin-bottom: 10px; text-align: justify;}
+        .iconos-3d { font-size: 50px; letter-spacing: 20px; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .firma { font-size: 18px; font-weight: bold; color: #5e35b1; margin-bottom: 20px; }
+        .contenedor-botones-inicio { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-entrenamiento { background-color: #4caf50; box-shadow: 0px 4px 0px #2e7d32; font-size: 22px; padding: 15px 30px; }
+        .btn-evaluacion { background-color: #f44336; box-shadow: 0px 4px 0px #c62828; font-size: 22px; padding: 15px 30px; }
+        .boton {
+            padding: 15px 30px; font-size: 20px; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer; transition: transform 0.2s;
+            margin: 10px; font-family: 'Comic Sans MS', sans-serif;
+        }
+        .boton:hover { transform: scale(1.05); }
+        .boton:active { transform: scale(0.95); }
+        .btn-juego { background-color: #ff9800; box-shadow: 0px 4px 0px #e65100; }
+        .btn-siguiente { background-color: #2196f3; box-shadow: 0px 4px 0px #1976d2; display: none; margin-top: 20px; font-size: 22px; animation: latir 1.5s infinite;}
+        .btn-volver { background-color: #757575; box-shadow: 0px 4px 0px #424242; font-size: 18px; margin-top: 20px; }
+        .btn-pdf { background-color: #e91e63; box-shadow: 0px 4px 0px #ad1457; font-size: 22px; }
+        @keyframes latir { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .contenedor-unir { display: flex; justify-content: space-around; width: 100%; margin-top: 20px; gap: 20px; }
+        .columna-unir { display: flex; flex-direction: column; gap: 15px; width: 46%; }
+        .item-match { padding: 12px; border: 4px solid #e0e0e0; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 75px; box-sizing: border-box; }
+        .palabra-match { border-radius: 30px; font-size: 16px; font-weight: bold; color: #5e35b1; border-color: #b39ddb; background-color: #f3e5f5; text-align: center; flex-direction: column; gap: 4px; padding: 12px;}
+        .palabra-match small { font-weight: normal; color: #444; font-size: 14px; }
+        .item-match.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 15px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.6; pointer-events: none; transform: scale(0.95); }
+        .fila-analisis { display: flex; align-items: center; justify-content: space-between; background: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 15px 20px; margin-bottom: 15px; width: 95%; max-width: 800px; flex-wrap: wrap; gap: 10px;}
+        .caja-frase { font-size: 17px; font-weight: bold; color: #4a148c; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+        .input-analisis { width: 95px; font-size: 19px; text-align: center; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 5px; outline: none; transition: 0.3s; background: white;}
+        .input-pequeno { width: 65px; }
+        .select-analisis { font-size: 16px; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 6px 10px; outline: none; background: white; color: #4a148c; font-weight: bold; cursor: pointer; }
+        .input-analisis:focus, .select-analisis:focus { border-color: #ff9800; box-shadow: 0 0 10px #ff9800; }
+        .input-correcto { border-color: #4caf50 !important; background-color: #e8f5e9 !important; color: #2e7d32 !important; pointer-events: none;}
+        .input-error { border-color: #f44336 !important; background-color: #ffcdd2 !important; animation: vibrar 0.4s;}
+        .tarjeta-operacion { border: 4px solid #a5d6a7; background-color: #f1f8e9; border-radius: 20px; padding: 16px 22px; margin-bottom: 16px; width: 95%; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 15px; box-sizing: border-box; }
+        .cuenta-vertical { font-family: 'Courier New', monospace; font-size: 20px; font-weight: bold; background: white; padding: 10px 18px; border-radius: 12px; border: 3px solid #81c784; color: #1b5e20; text-align: right; line-height: 1.3; }
+        .cuenta-linea { border-top: 3px solid #1b5e20; margin-top: 4px; padding-top: 4px; color: #d32f2f; }
+        .problema-box { border: 4px solid #90caf9; background-color: #e3f2fd; border-radius: 20px; padding: 18px 22px; margin-bottom: 18px; width: 95%; text-align: left; box-sizing: border-box; }
+        .problema-box p { margin: 0 0 12px 0; font-size: 16px; color: #0d47a1; line-height: 1.45; }
+        .fraccion-visual { display: inline-flex; flex-direction: column; align-items: center; font-weight: bold; font-size: 20px; line-height: 1.1; vertical-align: middle; margin: 0 5px; }
+        .fraccion-visual .num { border-bottom: 3px solid currentColor; padding: 0 6px 2px 6px; }
+        .fraccion-visual .den { padding: 2px 6px 0 6px; }
+        .tabla-datos { border-collapse: collapse; margin: 10px auto 18px auto; background: white; font-size: 15px; width: 90%; }
+        .tabla-datos th { background-color: #00838f; color: white; padding: 8px 12px; border: 2px solid #006064; }
+        .tabla-datos td { padding: 8px 12px; border: 2px solid #b2ebf2; font-weight: bold; color: #006064; }
+        @keyframes vibrar { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: vibrar 0.4s; border-color: #f44336 !important; background-color: #ffebee !important; }
+        .resultado-box { background-color: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 20px; width: 80%; margin: 20px 0; }
+        .nota-final { font-size: 60px; font-weight: bold; color: #6a1b9a; margin: 10px 0; }
+        .lista-stats { text-align: left; font-size: 17px; list-style-type: none; padding: 0; width: 100%;}
+        .lista-stats li { margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 5px solid #ab47bc; display: flex; justify-content: space-between;}
+        .datos-alumno { display: none; margin-top: 20px; padding: 20px; background-color: #e1bee7; border-radius: 10px; border: 2px dashed #9c27b0; }
+        .input-nombre { font-size: 20px; padding: 10px; border-radius: 8px; border: 2px solid #8e24aa; font-family: 'Comic Sans MS', sans-serif; text-align: center; width: 80%; max-width: 300px; margin-bottom: 15px;}
+        .rubrica-box { background-color: #e1f5fe; border-left: 6px solid #03a9f4; padding: 15px 20px; margin: 10px auto; border-radius: 10px; text-align: left; font-size: 14px; width: 90%; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        .rubrica-box h3 { color: #0277bd; margin-top: 0; font-size: 17px; }
+        @media print {
+            body { background-color: white; }
+            .pantalla { box-shadow: none; max-width: 100%; }
+            .boton, .btn-volver, #botones-finales, .instrucciones { display: none !important; }
+            #cabecera-impresion { display: block !important; }
+            #nombre-impresion { display: block !important; border-bottom: 2px solid #000; }
+            .fila-analisis, .tarjeta-operacion, .problema-box { border: 2px solid #000; background: none; }
+            .input-analisis, .select-analisis { border: none; border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="panel-amarillo">
+            <div class="contenedor-titulo">
+                <div class="etiqueta-visual">4º PRIMARIA</div>
+                <h1 class="titulo-principal">Longitud, Capacidad y Masa</h1>
+                <div class="etiqueta-visual derecha">Unidad 10 · Andalucía</div>
+            </div>
+            <div class="curriculo-box">
+                <h3>Competencia Específica 3 (LOMLOE - Orden 30 de mayo de 2023):</h3>
+                <p>Explorar, formular y comprobar conjeturas sencillas o plantear problemas de tipo matemático en situaciones basadas en la vida cotidiana.</p>
+                <h3>Criterio de Evaluación 3.1 (2.º Ciclo):</h3>
+                <p>MAT.2.3.1. Explorar fenómenos cotidianos relacionados con las magnitudes de longitud (km, hm, dam, m, dm, cm, mm), capacidad (kl, hl, dal, l, dl, cl, ml) y masa (t, kg, hg, dag, g, dg, cg, mg).</p>
+            </div>
+            <div class="iconos-3d">📏 🧪 ⚖️</div>
+            <div class="firma">Matemáticas 4º Primaria · Proyecto Construyendo Mundos</div>
+            <div class="contenedor-botones-inicio">
+                <button class="boton btn-entrenamiento" onclick="iniciarAventura('entrenamiento')">🕹️ Modo Entrenamiento</button>
+                <button class="boton btn-evaluacion" onclick="iniciarAventura('evaluacion')">📝 Modo Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="pantalla-juego1" class="pantalla">
+        <h2>Nivel 1: Elección de la unidad más adecuada</h2>
+        <p class="instrucciones">🎯 Une cada situación con su unidad de medida más adecuada.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match figura-match" onclick="seleccionarItem('m1', this, 'figura')"><b style="color:#006064;">Distancia entre Sevilla y Cádiz</b></div>
+                <div class="item-match figura-match" onclick="seleccionarItem('m2', this, 'figura')"><b style="color:#006064;">Largo de una hormiga</b></div>
+                <div class="item-match figura-match" onclick="seleccionarItem('m3', this, 'figura')"><b style="color:#006064;">Capacidad de una jeringuilla</b></div>
+                <div class="item-match figura-match" onclick="seleccionarItem('m4', this, 'figura')"><b style="color:#006064;">Carga de un camión grande</b></div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match" onclick="seleccionarItem('m3', this, 'palabra')"><b>Mililitros (ml)</b><small>Cantidades muy pequeñas de líquido.</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('m1', this, 'palabra')"><b>Kilómetros (km)</b><small>Grandes distancias entre ciudades.</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('m4', this, 'palabra')"><b>Toneladas (t)</b><small>1 tonelada = 1.000 kg.</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('m2', this, 'palabra')"><b>Milímetros (mm)</b><small>Longitudes diminutas.</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j1"></p>
+        <button id="btn-sig-1" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego2')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego2" class="pantalla">
+        <h2>Nivel 2: Unidades menores que el metro (dm, cm y mm)</h2>
+        <p class="instrucciones">📏 <b>1 m = 10 dm = 100 cm = 1.000 mm</b>.</p>
+        <div class="fila-analisis"><div class="caja-frase">1️⃣ <b>6 m</b> = <input type="number" class="input-analisis" data-correct="600"> cm</div><div class="caja-frase">2️⃣ <b>3 m y 45 cm</b> = <input type="number" class="input-analisis" data-correct="345"> cm</div></div>
+        <button class="boton btn-juego" onclick="comprobarJ2()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j2"></p>
+        <button id="btn-sig-2" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego3')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego3" class="pantalla">
+        <h2>Nivel 3: Unidades mayores que el metro (km, hm y dam)</h2>
+        <p class="instrucciones">🛣️ <b>1 km = 1.000 m</b> | <b>1 hm = 100 m</b> | <b>1 dam = 10 m</b>.</p>
+        <div class="fila-analisis"><div class="caja-frase">1️⃣ <b>4 km y 350 m</b> = <input type="number" class="input-analisis" data-correct="4350"> m</div><div class="caja-frase">2️⃣ <b>2 km, 6 hm y 4 dam</b> = <input type="number" class="input-analisis" data-correct="2640"> m</div></div>
+        <button class="boton btn-juego" onclick="comprobarJ3()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j3"></p>
+        <button id="btn-sig-3" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego4')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego4" class="pantalla">
+        <h2>Nivel 4: Unidades de capacidad</h2>
+        <p class="instrucciones">🧪 <b>1 l = 100 cl = 1.000 ml</b> | <b>1 kl = 1.000 l</b>.</p>
+        <div class="fila-analisis"><div class="caja-frase">1️⃣ <b>4 l</b> = <input type="number" class="input-analisis" data-correct="400"> cl</div><div class="caja-frase">2️⃣ Vasos de <b>25 cl</b> en una botella de <b>2 litros</b> → <input type="number" class="input-analisis input-pequeno" data-correct="8"> vasos.</div></div>
+        <button class="boton btn-juego" onclick="comprobarJ4()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j4"></p>
+        <button id="btn-sig-4" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego5')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego5" class="pantalla">
+        <h2>Nivel 5: Unidades de masa</h2>
+        <p class="instrucciones">⚖️ <b>1 t = 1.000 kg</b> | <b>1 kg = 1.000 g</b>.</p>
+        <div class="fila-analisis"><div class="caja-frase">1️⃣ <b>4 t y 250 kg</b> = <input type="number" class="input-analisis" data-correct="4250"> kg</div><div class="caja-frase">2️⃣ <b>2 kg y medio</b> en gramos = <input type="number" class="input-analisis" data-correct="2500"> g</div></div>
+        <button class="boton btn-juego" onclick="comprobarJ5()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j5"></p>
+        <button id="btn-sig-5" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego6')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego6" class="pantalla">
+        <h2>Nivel 6: Comparación de medidas</h2>
+        <p class="instrucciones">🔍 Pasa a la misma unidad antes de comparar.</p>
+        <div class="fila-analisis"><div class="caja-frase">1️⃣ <b>4 l 50 cl</b> <select class="select-analisis" data-correct="="><option value="">?</option><option value=">">&gt;</option><option value="<">&lt;</option><option value="=">=</option></select> <b>450 cl</b></div></div>
+        <button class="boton btn-juego" onclick="comprobarJ6()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j6"></p>
+        <button id="btn-sig-6" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego7')">Siguiente Nivel ➡️</button>
+    </div>
+    <div id="pantalla-juego7" class="pantalla">
+        <h2>Nivel 7: Problemas con unidades de medida</h2>
+        <p class="instrucciones">🧠 Lee cada situación cotidiana y resuelve.</p>
+        <div class="problema-box"><p><b>Problema 1 (Vía Verde):</b> Un ciclista recorre <b>14 km 500 m</b> por la mañana y <b>9 km 800 m</b> por la tarde. ¿Cuántos metros recorre?</p><div class="caja-frase">Recorre <input type="number" class="input-analisis" data-correct="24300"> m.</div></div>
+        <button class="boton btn-juego" onclick="comprobarJ7()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j7"></p>
+        <button id="btn-sig-7" class="boton btn-siguiente" style="background-color:#9c27b0;" onclick="mostrarResultados()">Ver Resultados Finales 🏆</button>
+    </div>
+
+
+    <div id="pantalla-resultados" class="pantalla">
+        <div style="display:none;" id="cabecera-impresion">
+            <h1>INFORME DE EVALUACIÓN - UNIDAD 10</h1>
+            <h2>Matemáticas 4º de Primaria (Andalucía) - Longitud, Capacidad y Masa</h2>
+        </div>
+        <h1 id="titulo-resultados">¡Reto Superado!</h1>
+        <div id="caja-datos-alumno" class="datos-alumno">
+            <input type="text" id="input-nombre-alumno" class="input-nombre" placeholder="Escribe tu nombre y apellidos" onkeyup="actualizarNombreImpresion()">
+            <div id="nombre-impresion"><b>ALUMNO/A:</b> <span id="nombre-texto"></span></div>
+        </div>
+        <div class="resultado-box">
+            <div class="nota-final" id="nota-numero">-- / 10</div>
+            <p id="nota-mensaje"></p>
+        </div>
+        <h2>Estadísticas por nivel (Unidad 10):</h2>
+        <ul class="lista-stats">
+            <li><span>🎯 Nivel 1: Elección de la unidad adecuada:</span> <span id="stat-j1">0/2</span></li>
+            <li><span>📏 Nivel 2: Unidades menores que el metro:</span> <span id="stat-j2">0/2</span></li>
+            <li><span>🛣️ Nivel 3: Unidades mayores que el metro:</span> <span id="stat-j3">0/2</span></li>
+            <li><span>🧪 Nivel 4: Unidades de capacidad:</span> <span id="stat-j4">0/2</span></li>
+            <li><span>⚖️ Nivel 5: Unidades de masa:</span> <span id="stat-j5">0/2</span></li>
+            <li><span>🔍 Nivel 6: Comparación de medidas:</span> <span id="stat-j6">0/2</span></li>
+            <li><span>🧠 Nivel 7: Problemas con unidades de medida:</span> <span id="stat-j7">0/2</span></li>
+        </ul>
+        <div class="rubrica-box">
+            <h3>Criterios de Calificación (CE 3 · Criterio 3.1):</h3>
+            <ul>
+                <li>Cada uno de los 7 niveles evalúa un saber básico de la Unidad 10 (2 puntos por nivel, escalados proporcionalmente a una calificación final sobre 10).</li>
+                <li>En los niveles interactivos de asociación gráfica, las parejas unidas sin errores previos obtienen la puntuación íntegra; los fallos penalizan objetivamente el ítem.</li>
+                <li>En los niveles de cálculo, selección y resolución de problemas, cada casilla o desplegable correcto suma de forma proporcional.</li>
+            </ul>
+        </div>
+        <div id="botones-finales">
+            <button class="boton btn-volver" onclick="location.reload()">🔄 Reiniciar</button>
+            <button id="btn-generar-pdf" class="boton btn-pdf" style="display:none;" onclick="window.print()">📥 Generar Informe</button>
+        </div>
+    </div>
+
+    <script>
+        let modoActual = '';
+        let puntos = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0, j7: 0 };
+        const MAX = 2;
+
+        function irPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+
+        function iniciarAventura(modo) {
+            modoActual = modo;
+            irPantalla('pantalla-juego1');
+        }
+
+        let fig1 = null, pal1 = null, ok1 = 0, fallos1 = {m1:0, m2:0, m3:0, m4:0};
+        function seleccionarItem(tipo, el, cat) {
+            if(el.classList.contains('resuelto')) return;
+            if(cat==='figura') { document.querySelectorAll('.figura-match').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); fig1={tipo,el}; }
+            else { document.querySelectorAll('.palabra-match').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); pal1={tipo,el}; }
+            if(fig1 && pal1) {
+                if(fig1.tipo === pal1.tipo) {
+                    fig1.el.classList.add('resuelto'); pal1.el.classList.add('resuelto');
+                    if(fallos1[fig1.tipo]===0) puntos.j1 += (2 / 4);
+                    ok1++; fig1=null; pal1=null;
+                    if(ok1===4) { 
+                        puntos.j1 = Math.min(2, Math.round(puntos.j1 * 100) / 100);
+                        document.getElementById('mensaje-j1').textContent='¡Excelente! Has completado todas las parejas.'; 
+                        document.getElementById('mensaje-j1').style.color = '#4caf50';
+                        document.getElementById('btn-sig-1').style.display='block'; 
+                    }
+                } else {
+                    if(fig1) fallos1[fig1.tipo]++;
+                    el.classList.add('error-anim'); setTimeout(()=>el.classList.remove('error-anim'),400);
+                    fig1=null; pal1=null; document.querySelectorAll('#pantalla-juego1 .item-match').forEach(x=>x.classList.remove('seleccionado'));
+                }
+            }
+        }
+
+        function normalizarValor(val) {
+            let v = val.trim().toLowerCase().replace(/\./g, ',');
+            if (v.includes(',')) {
+                let partes = v.split(',');
+                if (partes[1].length === 1 && "10" === "9") v = partes[0] + ',' + partes[1] + '0';
+            }
+            return v;
+        }
+
+        function validarCampos(containerId, mensajeId, btnSigId, puntoKey) {
+            let aciertos = 0;
+            let campos = document.querySelectorAll(`#${containerId} .input-analisis, #${containerId} .select-analisis`);
+            let totalCampos = campos.length;
+            campos.forEach(c => {
+                let valUsuario = c.value.trim().toLowerCase().replace(/\./g, '');
+                let valCorrecto = c.dataset.correct.toLowerCase().replace(/\./g, '');
+                if ("10" === "8" || "10" === "9") {
+                    valUsuario = normalizarValor(c.value);
+                    valCorrecto = normalizarValor(c.dataset.correct);
+                }
+                if(valUsuario === valCorrecto) { 
+                    c.classList.remove('input-error');
+                    c.classList.add('input-correcto'); 
+                    aciertos++; 
+                } else { 
+                    c.classList.add('input-error'); 
+                    setTimeout(()=>c.classList.remove('input-error'),400); 
+                }
+            });
+            puntos[puntoKey] = (aciertos / totalCampos) * MAX;
+            if(aciertos === totalCampos) {
+                puntos[puntoKey] = 2;
+                document.getElementById(mensajeId).textContent = '¡Todo correcto! Pasas al siguiente reto. 🌟';
+                document.getElementById(mensajeId).style.color = '#4caf50';
+                document.getElementById(btnSigId).style.display = 'block';
+            } else {
+                document.getElementById(mensajeId).textContent = 'Revisa las casillas marcadas en rojo. ¡Tú puedes!';
+                document.getElementById(mensajeId).style.color = '#f44336';
+            }
+        }
+
+        function comprobarJ2() { validarCampos('pantalla-juego2', 'mensaje-j2', 'btn-sig-2', 'j2'); }
+        function comprobarJ3() { validarCampos('pantalla-juego3', 'mensaje-j3', 'btn-sig-3', 'j3'); }
+        function comprobarJ4() { validarCampos('pantalla-juego4', 'mensaje-j4', 'btn-sig-4', 'j4'); }
+        function comprobarJ5() { validarCampos('pantalla-juego5', 'mensaje-j5', 'btn-sig-5', 'j5'); }
+        function comprobarJ6() { validarCampos('pantalla-juego6', 'mensaje-j6', 'btn-sig-6', 'j6'); }
+        function comprobarJ7() { validarCampos('pantalla-juego7', 'mensaje-j7', 'btn-sig-7', 'j7'); }
+
+        function mostrarResultados() {
+            irPantalla('pantalla-resultados');
+            let totalSumado = Object.values(puntos).reduce((a,b)=>a+b,0);
+            let total = (totalSumado / 14) * 10;
+            total = Math.max(0, Math.min(10, Math.round(total * 10) / 10));
+            document.getElementById('nota-numero').textContent = `${total.toFixed(1)} / 10`;
+            
+            let msjNota = document.getElementById('nota-mensaje');
+            if(total >= 9) { msjNota.textContent = "¡Sobresaliente! Dominas toda la Unidad 10. 💎"; msjNota.style.color = "#2e7d32"; }
+            else if(total >= 7) { msjNota.textContent = "¡Notable! Buen trabajo en los contenidos de la Unidad 10. ⭐"; msjNota.style.color = "#00838f"; }
+            else if(total >= 5) { msjNota.textContent = "¡Bien! Sigue repasando los ejercicios de esta unidad. 👍"; msjNota.style.color = "#f57c00"; }
+            else { msjNota.textContent = "Necesitas repasar los conceptos de la Unidad 10 e intentarlo de nuevo. 📚"; msjNota.style.color = "#d32f2f"; }
+
+            document.getElementById('stat-j1').textContent = `${puntos.j1.toFixed(1)} / 2`;
+            document.getElementById('stat-j2').textContent = `${puntos.j2.toFixed(1)} / 2`;
+            document.getElementById('stat-j3').textContent = `${puntos.j3.toFixed(1)} / 2`;
+            document.getElementById('stat-j4').textContent = `${puntos.j4.toFixed(1)} / 2`;
+            document.getElementById('stat-j5').textContent = `${puntos.j5.toFixed(1)} / 2`;
+            document.getElementById('stat-j6').textContent = `${puntos.j6.toFixed(1)} / 2`;
+            document.getElementById('stat-j7').textContent = `${puntos.j7.toFixed(1)} / 2`;
+
+            if(modoActual==='evaluacion') {
+                document.getElementById('caja-datos-alumno').style.display='block';
+                document.getElementById('btn-generar-pdf').style.display='inline-block';
+            }
+        }
+
+        function actualizarNombreImpresion() { document.getElementById('nombre-texto').textContent = document.getElementById('input-nombre-alumno').value; }
+    </script>
+</body>
+</html>
