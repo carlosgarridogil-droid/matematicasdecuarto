@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Números de cuatro y cinco cifras - 4º Primaria (Andalucía)</title>
+    <style>
+        /* --- CSS (DISEÑO Y ESTILOS IDÉNTICOS AL MODELO DE REFERENCIA) --- */
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 { color: #006064; font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #00838f; }
+
+        .pantalla {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 850px;
+            margin: 0 auto;
+            animation: aparecer 0.5s ease-in-out;
+        }
+
+        .pantalla.activa { display: flex; }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ESTILOS PANTALLA DE INICIO --- */
+        .panel-amarillo {
+            background-color: #fffde7;
+            border: 5px solid #fbc02d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            box-shadow: 0px 8px 20px rgba(251, 192, 45, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .contenedor-titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .etiqueta-visual {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            border: 3px solid #f44336;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .etiqueta-visual.derecha { transform: rotate(5deg); color: #1976d2; border-color: #2196f3; }
+
+        .titulo-principal {
+            font-size: 46px;
+            font-weight: 900;
+            color: white;
+            text-shadow: -3px -3px 0 #00838f, 3px -3px 0 #00838f, -3px 3px 0 #00838f, 3px 3px 0 #00838f, 4px 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .curriculo-box {
+            background-color: white;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.05);
+        }
+
+        .curriculo-box h3 { color: #e65100; margin-top: 0; font-size: 17px; margin-bottom: 4px;}
+        .curriculo-box p { font-size: 14px; color: #555; line-height: 1.4; margin-top: 0; margin-bottom: 10px; text-align: justify;}
+        
+        .iconos-3d { font-size: 50px; letter-spacing: 20px; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .firma { font-size: 18px; font-weight: bold; color: #5e35b1; margin-bottom: 20px; }
+
+        .contenedor-botones-inicio { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-entrenamiento { background-color: #4caf50; box-shadow: 0px 4px 0px #2e7d32; font-size: 22px; padding: 15px 30px; }
+        .btn-evaluacion { background-color: #f44336; box-shadow: 0px 4px 0px #c62828; font-size: 22px; padding: 15px 30px; }
+
+        /* Botones Generales */
+        .boton {
+            padding: 15px 30px; font-size: 20px; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer; transition: transform 0.2s;
+            margin: 10px; font-family: 'Comic Sans MS', sans-serif;
+        }
+        .boton:hover { transform: scale(1.05); }
+        .boton:active { transform: scale(0.95); }
+        
+        .btn-juego { background-color: #ff9800; box-shadow: 0px 4px 0px #e65100; }
+        .btn-siguiente { background-color: #2196f3; box-shadow: 0px 4px 0px #1976d2; display: none; margin-top: 20px; font-size: 22px; animation: latir 1.5s infinite;}
+        .btn-volver { background-color: #757575; box-shadow: 0px 4px 0px #424242; font-size: 18px; margin-top: 20px; }
+        .btn-pdf { background-color: #e91e63; box-shadow: 0px 4px 0px #ad1457; font-size: 22px; }
+
+        @keyframes latir { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Estilos Unir Columnas */
+        .contenedor-unir { display: flex; justify-content: space-around; width: 100%; margin-top: 20px; gap: 20px; }
+        .columna-unir { display: flex; flex-direction: column; gap: 15px; width: 46%; }
+        .item-match { padding: 12px; border: 4px solid #e0e0e0; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 75px; box-sizing: border-box; font-size: 17px; font-weight: bold; color: #006064; }
+        .palabra-match { border-radius: 30px; font-size: 16px; font-weight: bold; color: #5e35b1; border-color: #b39ddb; background-color: #f3e5f5; text-align: center; flex-direction: column; gap: 4px; padding: 12px;}
+        .palabra-match small { font-weight: normal; color: #444; font-size: 14px; }
+        .item-match.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 15px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.6; pointer-events: none; transform: scale(0.95); }
+
+        /* Estilos Tablas e Inputs */
+        .fila-analisis { display: flex; align-items: center; justify-content: space-between; background: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 15px 20px; margin-bottom: 15px; width: 95%; max-width: 800px; flex-wrap: wrap; gap: 10px;}
+        .caja-frase { font-size: 17px; font-weight: bold; color: #4a148c; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left;}
+        .input-analisis { width: 95px; font-size: 19px; text-align: center; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 5px; outline: none; transition: 0.3s; background: white;}
+        .select-analisis { font-size: 16px; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 6px 10px; outline: none; background: white; color: #4a148c; font-weight: bold; cursor: pointer; }
+        .input-analisis:focus, .select-analisis:focus { border-color: #ff9800; box-shadow: 0 0 10px #ff9800; }
+        .input-correcto { border-color: #4caf50 !important; background-color: #e8f5e9 !important; color: #2e7d32 !important; pointer-events: none;}
+        .input-error { border-color: #f44336 !important; background-color: #ffcdd2 !important; animation: vibrar 0.4s;}
+        .mensajes { font-size: 18px; font-weight: bold; margin-top: 10px; min-height: 25px; }
+
+        @keyframes vibrar { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: vibrar 0.4s; border-color: #f44336 !important; background-color: #ffebee !important; }
+
+        /* Resultados e Informe */
+        .resultado-box { background-color: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 20px; width: 80%; margin: 20px 0; }
+        .nota-final { font-size: 60px; font-weight: bold; color: #6a1b9a; margin: 10px 0; }
+        .lista-stats { text-align: left; font-size: 17px; list-style-type: none; padding: 0; width: 100%;}
+        .lista-stats li { margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 5px solid #ab47bc; display: flex; justify-content: space-between;}
+        
+        .datos-alumno { display: none; margin-top: 20px; padding: 20px; background-color: #e1bee7; border-radius: 10px; border: 2px dashed #9c27b0; }
+        .input-nombre { font-size: 20px; padding: 10px; border-radius: 8px; border: 2px solid #8e24aa; font-family: 'Comic Sans MS', sans-serif; text-align: center; width: 80%; max-width: 300px; margin-bottom: 15px;}
+
+        .rubrica-box { background-color: #e1f5fe; border-left: 6px solid #03a9f4; padding: 15px 20px; margin: 10px auto; border-radius: 10px; text-align: left; font-size: 14px; width: 90%; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        .rubrica-box h3 { color: #0277bd; margin-top: 0; font-size: 17px; }
+
+        @media print {
+            body { background-color: white; }
+            .pantalla { box-shadow: none; max-width: 100%; }
+            .boton, .btn-volver, #botones-finales, .instrucciones { display: none !important; }
+            #cabecera-impresion { display: block !important; }
+            #nombre-impresion { display: block !important; border-bottom: 2px solid #000; }
+            .fila-analisis { border: 2px solid #000; background: none; }
+            .input-analisis, .select-analisis { border: none; border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="panel-amarillo">
+            <div class="contenedor-titulo">
+                <div class="etiqueta-visual">4º PRIMARIA</div>
+                <h1 class="titulo-principal">Números de cuatro y cinco cifras</h1>
+                <div class="etiqueta-visual derecha">Unidad 1 · Andalucía</div>
+            </div>
+            <div class="curriculo-box">
+                <h3>Competencia Específica 1 (LOMLOE - Orden 30 de mayo de 2023):</h3>
+                <p>Interpretar situaciones de la vida cotidiana proporcionando una representación matemática de las mismas mediante conceptos, herramientas y estrategias para analizar la información más relevante.</p>
+                <h3>Criterio de Evaluación 1.1 (2.º Ciclo):</h3>
+                <p><b>MAT.2.1.1.</b> Comprender las preguntas planteadas a través de diferentes estrategias o herramientas, reconociendo la información contenida en problemas de la vida cotidiana (lectura, escritura, descomposición, comparación, aproximación de números de hasta cinco cifras y números ordinales y romanos).</p>
+            </div>
+            <div class="iconos-3d">🔢 🧮 🏛️</div>
+            <div class="firma">Matemáticas 4º Primaria · Proyecto Construyendo Mundos</div>
+            <div class="contenedor-botones-inicio">
+                <button class="boton btn-entrenamiento" onclick="iniciarAventura('entrenamiento')">🕹️ Modo Entrenamiento</button>
+                <button class="boton btn-evaluacion" onclick="iniciarAventura('evaluacion')">📝 Modo Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-juego1" class="pantalla">
+        <h2>Nivel 1: Los números de cuatro cifras</h2>
+        <p class="instrucciones">🔢 Relaciona cada número de 4 cifras con su lectura o descomposición.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j1" onclick="selMatch(1, 'a', this, 'fig')">4.308</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'b', this, 'fig')">7.095</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'c', this, 'fig')">9.640</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'd', this, 'fig')">2.519</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'b', this, 'pal')"><b>Siete mil noventa y cinco</b><small>7 UM + 9 D + 5 U</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'd', this, 'pal')"><b>Dos mil quinientos diecinueve</b><small>2 UM + 5 C + 1 D + 9 U</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'a', this, 'pal')"><b>Cuatro mil trescientos ocho</b><small>4 UM + 3 C + 8 U</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'c', this, 'pal')"><b>Nueve mil seiscientos cuarenta</b><small>9 UM + 6 C + 4 D</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j1"></p>
+        <button id="btn-sig-1" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego2')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego2" class="pantalla">
+        <h2>Nivel 2: Los números de cinco cifras (Decenas de millar)</h2>
+        <p class="instrucciones">🧮 Une cada número de 5 cifras con su descomposición en unidades.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j2" onclick="selMatch(2, 'a', this, 'fig')">35.420</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 'b', this, 'fig')">60.804</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 'c', this, 'fig')">82.190</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 'd', this, 'fig')">49.075</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'b', this, 'pal')"><b>6 DM + 8 C + 4 U</b><small>60.000 + 800 + 4</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'd', this, 'pal')"><b>4 DM + 9 UM + 7 D + 5 U</b><small>40.000 + 9.000 + 70 + 5</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'a', this, 'pal')"><b>3 DM + 5 UM + 4 C + 2 D</b><small>30.000 + 5.000 + 400 + 20</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'c', this, 'pal')"><b>8 DM + 2 UM + 1 C + 9 D</b><small>80.000 + 2.000 + 100 + 90</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j2"></p>
+        <button id="btn-sig-2" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego3')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego3" class="pantalla">
+        <h2>Nivel 3: Valor posicional de las cifras</h2>
+        <p class="instrucciones">🔍 Escribe cuántas unidades vale la cifra destacada en cada número.</p>
+        <div class="fila-analisis">
+            <span>En <b>5</b>4.812, el <b>5</b> vale:</span>
+            <div class="caja-frase">Unidades: <input type="number" class="input-analisis" data-correct="50000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>En 3<b>7</b>.940, el <b>7</b> vale:</span>
+            <div class="caja-frase">Unidades: <input type="number" class="input-analisis" data-correct="7000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>En 61.<b>4</b>28, el <b>4</b> vale:</span>
+            <div class="caja-frase">Unidades: <input type="number" class="input-analisis" data-correct="400"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>En 92.3<b>8</b>6, el <b>8</b> vale:</span>
+            <div class="caja-frase">Unidades: <input type="number" class="input-analisis" data-correct="80"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(3, '¡Perfecto! Identificas el valor de cada cifra.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j3"></p>
+        <button id="btn-sig-3" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego4')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego4" class="pantalla">
+        <h2>Nivel 4: Comparación de números de hasta 5 cifras</h2>
+        <p class="instrucciones">⚖️ Selecciona el signo correcto (<, > o =) para comparar cada pareja.</p>
+        <div class="fila-analisis">
+            <span>45.890  ___  45.980</span>
+            <div class="caja-frase">Signo: <select class="select-analisis" data-correct="<"><option value="">Elige...</option><option value="<">< (menor que)</option><option value=">">> (mayor que)</option><option value="=">= (igual)</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>72.105  ___  71.999</span>
+            <div class="caja-frase">Signo: <select class="select-analisis" data-correct=">"><option value="">Elige...</option><option value="<">< (menor que)</option><option value=">">> (mayor que)</option><option value="=">= (igual)</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>80.400  ___  80.040</span>
+            <div class="caja-frase">Signo: <select class="select-analisis" data-correct=">"><option value="">Elige...</option><option value="<">< (menor que)</option><option value=">">> (mayor que)</option><option value="=">= (igual)</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>19.998  ___  20.001</span>
+            <div class="caja-frase">Signo: <select class="select-analisis" data-correct="<"><option value="">Elige...</option><option value="<">< (menor que)</option><option value=">">> (mayor que)</option><option value="=">= (igual)</option></select></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(4, '¡Muy bien! Comparas números con total precisión.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j4"></p>
+        <button id="btn-sig-4" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego5')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego5" class="pantalla">
+        <h2>Nivel 5: Aproximación a las unidades de millar</h2>
+        <p class="instrucciones">🎯 Redondea cada número a la unidad de millar más cercana.</p>
+        <div class="fila-analisis">
+            <span>Aproxima <b>4.820</b> a los millares:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="5000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>7.290</b> a los millares:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="7000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>23.650</b> a los millares:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="24000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>68.190</b> a los millares:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="68000"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(5, '¡Estupendo! Dominas el redondeo a los millares.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j5"></p>
+        <button id="btn-sig-5" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego6')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego6" class="pantalla">
+        <h2>Nivel 6: Aproximación a las decenas de millar</h2>
+        <p class="instrucciones">📌 Redondea cada número de 5 cifras a la decena de millar más próxima.</p>
+        <div class="fila-analisis">
+            <span>Aproxima <b>38.400</b> a decenas de millar:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="40000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>52.900</b> a decenas de millar:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="50000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>76.120</b> a decenas de millar:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="80000"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Aproxima <b>14.850</b> a decenas de millar:</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="10000"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(6, '¡Genial! Aproximas decenas de millar sin fallos.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j6"></p>
+        <button id="btn-sig-6" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego7')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego7" class="pantalla">
+        <h2>Nivel 7: Los números ordinales (hasta el 30.º)</h2>
+        <p class="instrucciones">🏅 Relaciona cada número ordinal con su lectura correcta.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j7" onclick="selMatch(7, '12', this, 'fig')">12.º</div>
+                <div class="item-match fig-j7" onclick="selMatch(7, '19', this, 'fig')">19.º</div>
+                <div class="item-match fig-j7" onclick="selMatch(7, '24', this, 'fig')">24.º</div>
+                <div class="item-match fig-j7" onclick="selMatch(7, '30', this, 'fig')">30.º</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j7" onclick="selMatch(7, '19', this, 'pal')"><b>Decimonoveno</b><small>Posición 19</small></div>
+                <div class="item-match palabra-match pal-j7" onclick="selMatch(7, '30', this, 'pal')"><b>Trigésimo</b><small>Posición 30</small></div>
+                <div class="item-match palabra-match pal-j7" onclick="selMatch(7, '12', this, 'pal')"><b>Duodécimo</b><small>Posición 12</small></div>
+                <div class="item-match palabra-match pal-j7" onclick="selMatch(7, '24', this, 'pal')"><b>Vigésimo cuarto</b><small>Posición 24</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j7"></p>
+        <button id="btn-sig-7" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego8')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego8" class="pantalla">
+        <h2>Nivel 8: Los números romanos</h2>
+        <p class="instrucciones">🏛️ Une cada número romano con su valor en nuestro sistema decimal.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j8" onclick="selMatch(8, 'xiv', this, 'fig')">XIV</div>
+                <div class="item-match fig-j8" onclick="selMatch(8, 'xlix', this, 'fig')">XLIX</div>
+                <div class="item-match fig-j8" onclick="selMatch(8, 'ccxc', this, 'fig')">CCXC</div>
+                <div class="item-match fig-j8" onclick="selMatch(8, 'mdcl', this, 'fig')">MDCL</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j8" onclick="selMatch(8, 'xlix', this, 'pal')"><b>49</b><small>(50 - 10) + (10 - 1)</small></div>
+                <div class="item-match palabra-match pal-j8" onclick="selMatch(8, 'mdcl', this, 'pal')"><b>1.650</b><small>1.000 + 500 + 100 + 50</small></div>
+                <div class="item-match palabra-match pal-j8" onclick="selMatch(8, 'xiv', this, 'pal')"><b>14</b><small>10 + (5 - 1)</small></div>
+                <div class="item-match palabra-match pal-j8" onclick="selMatch(8, 'ccxc', this, 'pal')"><b>290</b><small>200 + (100 - 10)</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j8"></p>
+        <button id="btn-sig-8" class="boton btn-siguiente" style="background-color: #9c27b0; box-shadow: 0px 4px 0px #6a1b9a;" onclick="mostrarResultados()">Ver Resultados Finales 🏆</button>
+    </div>
+
+    <div id="pantalla-resultados" class="pantalla">
+        <div style="display:none;" id="cabecera-impresion">
+            <h1>INFORME DE EVALUACIÓN - UNIDAD 1</h1>
+            <h2>Matemáticas 4º de Primaria (Andalucía) - Números de cuatro y cinco cifras</h2>
+        </div>
+        <h1 id="titulo-resultados">¡Reto Superado!</h1>
+        <div id="caja-datos-alumno" class="datos-alumno">
+            <input type="text" id="input-nombre-alumno" class="input-nombre" placeholder="Escribe tu nombre y apellidos" onkeyup="actualizarNombreImpresion()">
+            <div id="nombre-impresion"><b>ALUMNO/A:</b> <span id="nombre-texto"></span></div>
+        </div>
+        <div class="resultado-box">
+            <div class="nota-final" id="nota-numero">-- / 10</div>
+            <p id="nota-mensaje"></p>
+        </div>
+        <h2>Estadísticas por nivel (Unidad 1):</h2>
+        <ul class="lista-stats">
+            <li><span>🔢 Nivel 1: Números de cuatro cifras:</span> <span id="stat-j1">0/2</span></li>
+            <li><span>🧮 Nivel 2: Números de cinco cifras:</span> <span id="stat-j2">0/2</span></li>
+            <li><span>🔍 Nivel 3: Valor posicional:</span> <span id="stat-j3">0/2</span></li>
+            <li><span>⚖️ Nivel 4: Comparación y ordenación:</span> <span id="stat-j4">0/2</span></li>
+            <li><span>🎯 Nivel 5: Aproximación a millares:</span> <span id="stat-j5">0/2</span></li>
+            <li><span>📌 Nivel 6: Aproximación a decenas de millar:</span> <span id="stat-j6">0/2</span></li>
+            <li><span>🏅 Nivel 7: Números ordinales:</span> <span id="stat-j7">0/2</span></li>
+            <li><span>🏛️ Nivel 8: Números romanos:</span> <span id="stat-j8">0/2</span></li>
+        </ul>
+        <div class="rubrica-box">
+            <h3>Criterios de Calificación (MAT.2.1.1.):</h3>
+            <ul>
+                <li>Cada uno de los 8 niveles evalúa un saber básico de la Unidad 1 (2 puntos por nivel, escalados proporcionalmente a una calificación final sobre 10).</li>
+                <li>En los niveles interactivos de asociación, las parejas unidas sin errores previos obtienen la puntuación íntegra; los fallos penalizan objetivamente el ítem.</li>
+                <li>En los niveles analíticos de respuesta, cada casilla o desplegable correcto suma de forma proporcional hasta completar los 2 puntos del nivel.</li>
+            </ul>
+        </div>
+        <div id="botones-finales">
+            <button class="boton btn-volver" onclick="location.reload()">🔄 Reiniciar</button>
+            <button id="btn-generar-pdf" class="boton btn-pdf" style="display:none;" onclick="window.print()">📥 Generar Informe</button>
+        </div>
+    </div>
+
+    <script>
+        let modoActual = '';
+        let puntos = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0, j7: 0, j8: 0 };
+        const MAX = 2;
+        let matchState = {};
+        matchState[1] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Excelente! Dominas los números de cuatro cifras.' };
+        matchState[2] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Genial! Controlas las decenas de millar.' };
+        matchState[7] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Fantástico! Conoces todos los ordinales.' };
+        matchState[8] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Reto completado! Dominas los números romanos. 🏆' };
+
+        function irPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+        function iniciarAventura(modo) { modoActual = modo; irPantalla('pantalla-juego1'); }
+        function selMatch(niv, tipo, el, cat) {
+            if (el.classList.contains('resuelto')) return;
+            let st = matchState[niv];
+            if (!(tipo in st.fallos)) st.fallos[tipo] = 0;
+            if (cat === 'fig') {
+                document.querySelectorAll('.fig-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.fig = { tipo, el };
+            } else {
+                document.querySelectorAll('.pal-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.pal = { tipo, el };
+            }
+            if (st.fig && st.pal) {
+                if (st.fig.tipo === st.pal.tipo) {
+                    st.fig.el.classList.add('resuelto'); st.pal.el.classList.add('resuelto');
+                    if (st.fallos[st.fig.tipo] === 0) puntos['j' + niv] += (MAX / st.total);
+                    st.ok++; st.fig = null; st.pal = null;
+                    if (st.ok === st.total) {
+                        puntos['j' + niv] = Math.min(2, Math.round(puntos['j' + niv] * 100) / 100);
+                        let m = document.getElementById('mensaje-j' + niv);
+                        m.textContent = st.msg; m.style.color = '#4caf50';
+                        document.getElementById('btn-sig-' + niv).style.display = 'block';
+                    }
+                } else {
+                    if (st.fig) st.fallos[st.fig.tipo] = (st.fallos[st.fig.tipo] || 0) + 1;
+                    el.classList.add('error-anim'); setTimeout(() => el.classList.remove('error-anim'), 400);
+                    st.fig = null; st.pal = null;
+                    document.querySelectorAll('#pantalla-juego' + niv + ' .item-match').forEach(x => x.classList.remove('seleccionado'));
+                }
+            }
+        }
+        function comprobarInputs(niv, okMsg) {
+            let aciertos = 0;
+            let campos = document.querySelectorAll('#pantalla-juego' + niv + ' .input-analisis, #pantalla-juego' + niv + ' .select-analisis');
+            let totalCampos = campos.length;
+            campos.forEach(c => {
+                let val = c.value.trim().toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                let corr = c.dataset.correct.toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                if (val === corr) { c.classList.remove('input-error'); c.classList.add('input-correcto'); aciertos++; }
+                else { c.classList.add('input-error'); setTimeout(() => c.classList.remove('input-error'), 400); }
+            });
+            puntos['j' + niv] = (aciertos / totalCampos) * MAX;
+            let m = document.getElementById('mensaje-j' + niv);
+            if (aciertos === totalCampos) {
+                puntos['j' + niv] = 2; m.textContent = okMsg; m.style.color = '#4caf50';
+                document.getElementById('btn-sig-' + niv).style.display = 'block';
+            } else {
+                m.textContent = 'Revisa las casillas marcadas en rojo. ¡Tú puedes!'; m.style.color = '#f44336';
+            }
+        }
+        function mostrarResultados() {
+            irPantalla('pantalla-resultados');
+            let totalSumado = Object.values(puntos).reduce((a, b) => a + b, 0);
+            let total = Math.max(0, Math.min(10, Math.round(((totalSumado / 16) * 10) * 10) / 10));
+            document.getElementById('nota-numero').textContent = `${total.toFixed(1)} / 10`;
+            let msjNota = document.getElementById('nota-mensaje');
+            if (total >= 9) { msjNota.textContent = "¡Sobresaliente! Dominas toda la Unidad 1. 💎"; msjNota.style.color = "#2e7d32"; }
+            else if (total >= 7) { msjNota.textContent = "¡Notable! Tienes muy bien asentados los saberes de la unidad. ⭐"; msjNota.style.color = "#00838f"; }
+            else if (total >= 5) { msjNota.textContent = "¡Bien! Sigue practicando los conceptos clave. 👍"; msjNota.style.color = "#f57c00"; }
+            else { msjNota.textContent = "Necesitas repasar los contenidos de la Unidad 1 e intentarlo de nuevo. 📚"; msjNota.style.color = "#d32f2f"; }
+            for (let i = 1; i <= 8; i++) document.getElementById('stat-j' + i).textContent = `${puntos['j' + i].toFixed(1)} / 2`;
+            if (modoActual === 'evaluacion') {
+                document.getElementById('caja-datos-alumno').style.display = 'block';
+                document.getElementById('btn-generar-pdf').style.display = 'inline-block';
+            }
+        }
+        function actualizarNombreImpresion() { document.getElementById('nombre-texto').textContent = document.getElementById('input-nombre-alumno').value; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ángulos y Polígonos - 4º Primaria (Andalucía)</title>
+    <style>
+        /* --- CSS (DISEÑO Y ESTILOS IDÉNTICOS AL MODELO DE REFERENCIA) --- */
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 { color: #006064; font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #00838f; }
+
+        .pantalla {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 850px;
+            margin: 0 auto;
+            animation: aparecer 0.5s ease-in-out;
+        }
+
+        .pantalla.activa { display: flex; }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ESTILOS PANTALLA DE INICIO --- */
+        .panel-amarillo {
+            background-color: #fffde7;
+            border: 5px solid #fbc02d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            box-shadow: 0px 8px 20px rgba(251, 192, 45, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .contenedor-titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .etiqueta-visual {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            border: 3px solid #f44336;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .etiqueta-visual.derecha { transform: rotate(5deg); color: #1976d2; border-color: #2196f3; }
+
+        .titulo-principal {
+            font-size: 50px;
+            font-weight: 900;
+            color: white;
+            text-shadow: -3px -3px 0 #00838f, 3px -3px 0 #00838f, -3px 3px 0 #00838f, 3px 3px 0 #00838f, 4px 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .curriculo-box {
+            background-color: white;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.05);
+        }
+
+        .curriculo-box h3 { color: #e65100; margin-top: 0; font-size: 17px; margin-bottom: 4px;}
+        .curriculo-box p { font-size: 14px; color: #555; line-height: 1.4; margin-top: 0; margin-bottom: 10px; text-align: justify;}
+        
+        .iconos-3d { font-size: 50px; letter-spacing: 20px; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .firma { font-size: 18px; font-weight: bold; color: #5e35b1; margin-bottom: 20px; }
+
+        .contenedor-botones-inicio { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-entrenamiento { background-color: #4caf50; box-shadow: 0px 4px 0px #2e7d32; font-size: 22px; padding: 15px 30px; }
+        .btn-evaluacion { background-color: #f44336; box-shadow: 0px 4px 0px #c62828; font-size: 22px; padding: 15px 30px; }
+
+        /* Botones Generales */
+        .boton {
+            padding: 15px 30px; font-size: 20px; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer; transition: transform 0.2s;
+            margin: 10px; font-family: 'Comic Sans MS', sans-serif;
+        }
+        .boton:hover { transform: scale(1.05); }
+        .boton:active { transform: scale(0.95); }
+        
+        .btn-juego { background-color: #ff9800; box-shadow: 0px 4px 0px #e65100; }
+        .btn-siguiente { background-color: #2196f3; box-shadow: 0px 4px 0px #1976d2; display: none; margin-top: 20px; font-size: 22px; animation: latir 1.5s infinite;}
+        .btn-volver { background-color: #757575; box-shadow: 0px 4px 0px #424242; font-size: 18px; margin-top: 20px; }
+        .btn-pdf { background-color: #e91e63; box-shadow: 0px 4px 0px #ad1457; font-size: 22px; }
+
+        @keyframes latir { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Estilos Unir Columnas */
+        .contenedor-unir { display: flex; justify-content: space-around; width: 100%; margin-top: 20px; gap: 20px; }
+        .columna-unir { display: flex; flex-direction: column; gap: 15px; width: 46%; }
+        .item-match { padding: 12px; border: 4px solid #e0e0e0; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 75px; box-sizing: border-box; }
+        .palabra-match, .palabra-match-j2, .palabra-match-j7, .palabra-match-j8 { border-radius: 30px; font-size: 16px; font-weight: bold; color: #5e35b1; border-color: #b39ddb; background-color: #f3e5f5; text-align: center; flex-direction: column; gap: 4px; padding: 12px;}
+        .palabra-match small, .palabra-match-j2 small, .palabra-match-j7 small, .palabra-match-j8 small { font-weight: normal; color: #444; font-size: 14px; }
+        .item-match.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 15px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.6; pointer-events: none; transform: scale(0.95); }
+
+        /* Estilos Específicos Nivel 2 (Polígonos 3 a 10 lados) */
+        .item-match-j5 { padding: 6px; border: 4px solid #e0e0e0; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 60px; box-sizing: border-box; }
+        .palabra-match-j5 { border-radius: 30px; font-size: 15px; font-weight: bold; color: #006064; border-color: #b2dfdb; background-color: #e0f2f1; text-align: center; }
+        .item-match-j5.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 12px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match-j5.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.5; pointer-events: none; transform: scale(0.95); }
+
+        /* Estilos Tablas e Inputs */
+        .fila-analisis { display: flex; align-items: center; justify-content: space-between; background: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 15px 20px; margin-bottom: 15px; width: 95%; max-width: 800px; flex-wrap: wrap; gap: 10px;}
+        .caja-frase { font-size: 17px; font-weight: bold; color: #4a148c; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+        .input-analisis { width: 65px; font-size: 20px; text-align: center; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 5px; outline: none; transition: 0.3s; background: white;}
+        .select-analisis { font-size: 16px; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 6px 10px; outline: none; background: white; color: #4a148c; font-weight: bold; cursor: pointer; }
+        .input-analisis:focus, .select-analisis:focus { border-color: #ff9800; box-shadow: 0 0 10px #ff9800; }
+        .input-correcto { border-color: #4caf50 !important; background-color: #e8f5e9 !important; color: #2e7d32 !important; pointer-events: none;}
+        .input-error { border-color: #f44336 !important; background-color: #ffcdd2 !important; animation: vibrar 0.4s;}
+
+        /* Estilos Específicos Nivel 5: Cuadraditos y Medios Cuadraditos */
+        .grid-area { background-color: #fafafa; background-image: linear-gradient(#bdbdbd 1px, transparent 1px), linear-gradient(90deg, #bdbdbd 1px, transparent 1px); background-size: 25px 25px; border: 2px solid #616161; border-radius: 4px; }
+
+        /* Estilos Específicos Nivel 4: Tarjetas de Perímetro */
+        .tarjeta-perimetro { border: 4px solid #a5d6a7; background-color: #f1f8e9; border-radius: 20px; padding: 20px; margin-bottom: 20px; width: 95%; display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 15px; box-sizing: border-box; }
+        .info-perimetro { text-align: left; font-size: 18px; font-weight: bold; color: #2e7d32; }
+        .operacion-perimetro { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 19px; }
+
+        @keyframes vibrar { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: vibrar 0.4s; border-color: #f44336 !important; background-color: #ffebee !important; }
+
+        /* Resultados e Informe */
+        .resultado-box { background-color: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 20px; width: 80%; margin: 20px 0; }
+        .nota-final { font-size: 60px; font-weight: bold; color: #6a1b9a; margin: 10px 0; }
+        .lista-stats { text-align: left; font-size: 17px; list-style-type: none; padding: 0; width: 100%;}
+        .lista-stats li { margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 5px solid #ab47bc; display: flex; justify-content: space-between;}
+        
+        .datos-alumno { display: none; margin-top: 20px; padding: 20px; background-color: #e1bee7; border-radius: 10px; border: 2px dashed #9c27b0; }
+        .input-nombre { font-size: 20px; padding: 10px; border-radius: 8px; border: 2px solid #8e24aa; font-family: 'Comic Sans MS', sans-serif; text-align: center; width: 80%; max-width: 300px; margin-bottom: 15px;}
+
+        .rubrica-box { background-color: #e1f5fe; border-left: 6px solid #03a9f4; padding: 15px 20px; margin: 10px auto; border-radius: 10px; text-align: left; font-size: 14px; width: 90%; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        .rubrica-box h3 { color: #0277bd; margin-top: 0; font-size: 17px; }
+
+        @media print {
+            body { background-color: white; }
+            .pantalla { box-shadow: none; max-width: 100%; }
+            .boton, .btn-volver, #botones-finales, .instrucciones { display: none !important; }
+            #cabecera-impresion { display: block !important; }
+            #nombre-impresion { display: block !important; border-bottom: 2px solid #000; }
+            .fila-analisis, .tarjeta-perimetro { border: 2px solid #000; background: none; }
+            .input-analisis, .select-analisis { border: none; border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="panel-amarillo">
+            <div class="contenedor-titulo">
+                <div class="etiqueta-visual">4º PRIMARIA</div>
+                <h1 class="titulo-principal">Ángulos y Polígonos</h1>
+                <div class="etiqueta-visual derecha">Unidad 4 · Andalucía</div>
+            </div>
+            <div class="curriculo-box">
+                <h3>Competencia Específica 5 (LOMLOE - Orden 30 de mayo de 2023):</h3>
+                <p>Reconocer y utilizar conexiones entre las diferentes ideas matemáticas, así como identificar las matemáticas implicadas en otras áreas o en la vida cotidiana, interrelacionando conceptos y procedimientos para interpretar situaciones y estructuras del medio.</p>
+                <h3>Criterio de Evaluación 5.1 (2.º Ciclo):</h3>
+                <p><b>MAT.2.5.1.</b> Realizar conexiones entre los diferentes elementos matemáticos aplicando conocimientos y experiencias propios (medición y clasificación de ángulos, polígonos, perímetro, área con cuadrado unidad y clasificación de triángulos, cuadriláteros y paralelogramos).</p>
+            </div>
+            <div class="iconos-3d">📐 🔺 🔷</div>
+            <div class="firma">Matemáticas 4º Primaria · Proyecto Construyendo Mundos</div>
+            <div class="contenedor-botones-inicio">
+                <button class="boton btn-entrenamiento" onclick="iniciarAventura('entrenamiento')">🕹️ Modo Entrenamiento</button>
+                <button class="boton btn-evaluacion" onclick="iniciarAventura('evaluacion')">📝 Modo Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-juego1" class="pantalla">
+        <h2>Nivel 1: Los ángulos y sus tipos</h2>
+        <p class="instrucciones">📐 Relaciona cada ángulo y su medida en grados con su clasificación correcta.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match figura-match" onclick="seleccionarItem('agudo', this, 'figura')">
+                    <svg width="90" height="65"><line x1="15" y1="55" x2="80" y2="55" stroke="#00838f" stroke-width="3"/><line x1="15" y1="55" x2="60" y2="15" stroke="#00838f" stroke-width="3"/><path d="M 35 55 A 20 20 0 0 0 30 42" fill="none" stroke="#ff5722" stroke-width="2.5"/><text x="45" y="45" font-size="13" font-weight="bold" fill="#d32f2f">45°</text></svg>
+                </div>
+                <div class="item-match figura-match" onclick="seleccionarItem('recto', this, 'figura')">
+                    <svg width="90" height="65"><line x1="20" y1="55" x2="80" y2="55" stroke="#00838f" stroke-width="3"/><line x1="20" y1="55" x2="20" y2="10" stroke="#00838f" stroke-width="3"/><polyline points="20,40 35,40 35,55" fill="none" stroke="#ff5722" stroke-width="2.5"/><text x="42" y="38" font-size="13" font-weight="bold" fill="#d32f2f">90°</text></svg>
+                </div>
+                <div class="item-match figura-match" onclick="seleccionarItem('obtuso', this, 'figura')">
+                    <svg width="90" height="65"><line x1="40" y1="55" x2="85" y2="55" stroke="#00838f" stroke-width="3"/><line x1="40" y1="55" x2="10" y2="15" stroke="#00838f" stroke-width="3"/><path d="M 58 55 A 18 18 0 0 0 29 41" fill="none" stroke="#ff5722" stroke-width="2.5"/><text x="45" y="32" font-size="13" font-weight="bold" fill="#d32f2f">135°</text></svg>
+                </div>
+                <div class="item-match figura-match" onclick="seleccionarItem('llano', this, 'figura')">
+                    <svg width="90" height="65"><line x1="10" y1="45" x2="80" y2="45" stroke="#00838f" stroke-width="3"/><circle cx="45" cy="45" r="3" fill="#00838f"/><path d="M 62 45 A 17 17 0 0 0 28 45" fill="none" stroke="#ff5722" stroke-width="2.5"/><text x="45" y="22" font-size="13" font-weight="bold" fill="#d32f2f" text-anchor="middle">180°</text></svg>
+                </div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match" onclick="seleccionarItem('obtuso', this, 'palabra')"><b>Ángulo Obtuso</b><small>(Mide más de 90°)</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('llano', this, 'palabra')"><b>Ángulo Llano</b><small>(Mide 180°)</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('agudo', this, 'palabra')"><b>Ángulo Agudo</b><small>(Mide menos de 90°)</small></div>
+                <div class="item-match palabra-match" onclick="seleccionarItem('recto', this, 'palabra')"><b>Ángulo Recto</b><small>(Mide 90° exactos)</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j1"></p>
+        <button id="btn-sig-1" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego2')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego2" class="pantalla">
+        <h2>Nivel 2: Clasificación de Polígonos (3 a 10 lados)</h2>
+        <p class="instrucciones">⬡ Cuenta los lados de cada polígono del libro y únelo con su nombre correcto.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('heptagono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 63,17 70,39 53,63 27,63 10,39 17,17" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('triangulo', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,12 70,65 10,65" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('decagono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 58,16 69,31 69,49 58,64 40,70 22,64 11,49 11,31 22,16" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('pentagono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 69,31 58,65 22,65 11,31" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('eneagono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 59,15 69,32 67,53 50,68 30,68 13,53 11,32 21,15" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('hexagono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 66,25 66,55 40,70 14,55 14,25" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('octogono', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="40,10 61,19 70,40 61,61 40,70 19,61 10,40 19,19" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+                <div class="item-match-j5 figura-match-j5" onclick="seleccionarItemJ2('cuadrilatero', this, 'figura')"><svg width="65" height="65" viewBox="0 0 80 80"><polygon points="15,15 65,15 65,65 15,65" fill="#b2dfdb" stroke="#00796b" stroke-width="3"/></svg></div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('pentagono', this, 'palabra')">Pentágono (5 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('eneagono', this, 'palabra')">Eneágono (9 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('heptagono', this, 'palabra')">Heptágono (7 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('cuadrilatero', this, 'palabra')">Cuadrilátero (4 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('triangulo', this, 'palabra')">Triángulo (3 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('decagono', this, 'palabra')">Decágono (10 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('octogono', this, 'palabra')">Octógono (8 lados)</div>
+                <div class="item-match-j5 palabra-match-j5" onclick="seleccionarItemJ2('hexagono', this, 'palabra')">Hexágono (6 lados)</div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j2"></p>
+        <button id="btn-sig-2" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego3')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego3" class="pantalla">
+        <h2>Nivel 3: Elementos de un Polígono y Diagonales</h2>
+        <p class="instrucciones">✏️ Analiza cada polígono e indica sus lados, vértices, diagonales (segmentos que unen dos vértices no consecutivos) y si es regular.</p>
+        
+        <div class="fila-analisis">
+            <svg width="65" height="65"><polygon points="32,8 60,55 5,55" fill="#ffe082" stroke="#ffa000" stroke-width="3"/></svg>
+            <div class="caja-frase">Lados: <input type="number" class="input-analisis" data-correct="3"></div>
+            <div class="caja-frase">Diagonales: <input type="number" class="input-analisis" data-correct="0"></div>
+            <div class="caja-frase">¿Regular?: 
+                <select class="select-analisis" data-correct="si">
+                    <option value="">Elige...</option>
+                    <option value="si">Sí (Regular)</option>
+                    <option value="no">No regular</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="65" height="65"><rect x="12" y="12" width="41" height="41" fill="#90caf9" stroke="#1976d2" stroke-width="3"/><line x1="12" y1="12" x2="53" y2="53" stroke="#d32f2f" stroke-width="1.5" stroke-dasharray="3,3"/><line x1="53" y1="12" x2="12" y2="53" stroke="#d32f2f" stroke-width="1.5" stroke-dasharray="3,3"/></svg>
+            <div class="caja-frase">Lados: <input type="number" class="input-analisis" data-correct="4"></div>
+            <div class="caja-frase">Diagonales: <input type="number" class="input-analisis" data-correct="2"></div>
+            <div class="caja-frase">¿Regular?: 
+                <select class="select-analisis" data-correct="si">
+                    <option value="">Elige...</option>
+                    <option value="si">Sí (Regular)</option>
+                    <option value="no">No regular</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="65" height="65"><polygon points="10,15 55,15 45,55 10,55" fill="#a5d6a7" stroke="#388e3c" stroke-width="3"/></svg>
+            <div class="caja-frase">Lados: <input type="number" class="input-analisis" data-correct="4"></div>
+            <div class="caja-frase">Vértices: <input type="number" class="input-analisis" data-correct="4"></div>
+            <div class="caja-frase">¿Regular?: 
+                <select class="select-analisis" data-correct="no">
+                    <option value="">Elige...</option>
+                    <option value="si">Sí (Regular)</option>
+                    <option value="no">No regular</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="65" height="65"><polygon points="20,6 45,6 58,32 45,58 20,58 7,32" fill="#f48fb1" stroke="#c2185b" stroke-width="3"/></svg>
+            <div class="caja-frase">Lados: <input type="number" class="input-analisis" data-correct="6"></div>
+            <div class="caja-frase">Diagonales: <input type="number" class="input-analisis" data-correct="9"></div>
+            <div class="caja-frase">¿Regular?: 
+                <select class="select-analisis" data-correct="si">
+                    <option value="">Elige...</option>
+                    <option value="si">Sí (Regular)</option>
+                    <option value="no">No regular</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="boton btn-juego" onclick="comprobarJ3()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j3"></p>
+        <button id="btn-sig-3" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego4')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego4" class="pantalla">
+        <h2>Nivel 4: Perímetro de un polígono</h2>
+        <p class="instrucciones">📏 Suma las longitudes de todos los lados de cada polígono del libro para calcular su perímetro (P).</p>
+        
+        <div class="tarjeta-perimetro">
+            <div>
+                <svg width="160" height="115" viewBox="0 0 160 115">
+                    <polygon points="35,90 125,90 35,20" fill="#ba68c8" stroke="#7b1fa2" stroke-width="3"/>
+                    <text x="15" y="60" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333">3 cm</text>
+                    <text x="80" y="108" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">4 cm</text>
+                    <text x="88" y="48" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333">5 cm</text>
+                </svg>
+            </div>
+            <div class="info-perimetro">
+                <p style="margin: 0 0 10px 0;"><b>Triángulo (Ejemplo del libro):</b><br><span style="font-weight: normal; font-size: 16px; color: #555;">Calcula su perímetro (P):</span></p>
+                <div class="operacion-perimetro">
+                    <input type="number" class="input-j4-a-lado input-analisis" style="border-color: #ba68c8;"> cm +
+                    <input type="number" class="input-j4-a-lado input-analisis" style="border-color: #ba68c8;"> cm +
+                    <input type="number" class="input-j4-a-lado input-analisis" style="border-color: #ba68c8;"> cm =
+                    <input type="number" id="input-j4-a-total" class="input-analisis" style="border-color: #7b1fa2; width: 70px;"> cm
+                </div>
+            </div>
+        </div>
+
+        <div class="tarjeta-perimetro" style="border-color: #81c784; background-color: #e8f5e9;">
+            <div>
+                <svg width="160" height="115" viewBox="0 0 160 115">
+                    <polygon points="45,25 115,25 135,85 25,85" fill="#81c784" stroke="#2e7d32" stroke-width="3"/>
+                    <text x="80" y="18" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">4 cm</text>
+                    <text x="132" y="60" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333">3 cm</text>
+                    <text x="80" y="102" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">6 cm</text>
+                    <text x="5" y="60" font-family="Comic Sans MS" font-size="14" font-weight="bold" fill="#333">3 cm</text>
+                </svg>
+            </div>
+            <div class="info-perimetro" style="color: #2e7d32;">
+                <p style="margin: 0 0 10px 0;"><b>Trapecio:</b><br><span style="font-weight: normal; font-size: 16px; color: #555;">Calcula su perímetro (P):</span></p>
+                <div class="operacion-perimetro">
+                    <input type="number" class="input-j4-b-lado input-analisis" style="border-color: #4caf50;"> cm +
+                    <input type="number" class="input-j4-b-lado input-analisis" style="border-color: #4caf50;"> cm +
+                    <input type="number" class="input-j4-b-lado input-analisis" style="border-color: #4caf50;"> cm +
+                    <input type="number" class="input-j4-b-lado input-analisis" style="border-color: #4caf50;"> cm =
+                    <input type="number" id="input-j4-b-total" class="input-analisis" style="border-color: #2e7d32; width: 70px;"> cm
+                </div>
+            </div>
+        </div>
+
+        <button class="boton btn-juego" onclick="comprobarJ4()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j4"></p>
+        <button id="btn-sig-4" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego5')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego5" class="pantalla">
+        <h2>Nivel 5: Área con un cuadrado unidad</h2>
+        <p class="instrucciones">🟦 Recuerda el libro de 4º: <b>2 medios cuadritos (◢ + ◣) = 1 cuadrito completo (■)</b>. Calcula el área exacta de cada figura.</p>
+        
+        <div class="fila-analisis">
+            <svg width="175" height="100" class="grid-area">
+                <rect x="50" y="25" width="100" height="50" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+                <rect x="75" y="0" width="50" height="25" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+                <polygon points="50,25 75,25 75,0" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+                <polygon points="125,0 125,25 150,25" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+                <polygon points="25,75 50,75 50,25" fill="#81c784" stroke="#2e7d32" stroke-width="1.5"/>
+            </svg>
+            <div class="caja-frase"><b>Figura A</b> (12 ■ + 4 medios): Área = <input type="number" class="input-analisis" data-correct="14"> cuadritos.</div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="175" height="100" class="grid-area">
+                <rect x="50" y="25" width="75" height="50" fill="#fff176" stroke="#fbc02d" stroke-width="1.5"/>
+                <polygon points="25,75 50,75 50,25" fill="#fff176" stroke="#fbc02d" stroke-width="1.5"/>
+            </svg>
+            <div class="caja-frase"><b>Figura B</b> (6 ■ + 2 medios): Área = <input type="number" class="input-analisis" data-correct="7"> cuadritos.</div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="175" height="100" class="grid-area">
+                <rect x="50" y="25" width="75" height="75" fill="#f48fb1" stroke="#c2185b" stroke-width="1.5"/>
+                <polygon points="50,25 75,25 75,0" fill="#f48fb1" stroke="#c2185b" stroke-width="1.5"/>
+                <polygon points="100,0 100,25 125,25" fill="#f48fb1" stroke="#c2185b" stroke-width="1.5"/>
+                <polygon points="25,75 50,75 50,25" fill="#f48fb1" stroke="#c2185b" stroke-width="1.5"/>
+                <polygon points="125,25 125,75 150,75" fill="#f48fb1" stroke="#c2185b" stroke-width="1.5"/>
+            </svg>
+            <div class="caja-frase"><b>Figura C</b> (9 ■ + 6 medios): Área = <input type="number" class="input-analisis" data-correct="12"> cuadritos.</div>
+        </div>
+
+        <button class="boton btn-juego" onclick="comprobarJ5()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j5"></p>
+        <button id="btn-sig-5" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego6')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego6" class="pantalla">
+        <h2>Nivel 6: Clasificación de Triángulos (Lados y Ángulos)</h2>
+        <p class="instrucciones">🔺 Clasifica cada triángulo según sus <b>lados</b> (equilátero, isósceles, escaleno) y según sus <b>ángulos</b> (rectángulo, acutángulo, obtusángulo).</p>
+        
+        <div class="fila-analisis">
+            <svg width="75" height="70"><polygon points="37,8 68,62 6,62" fill="#ce93d8" stroke="#8e24aa" stroke-width="3"/></svg>
+            <div class="caja-frase">Por sus lados: 
+                <select class="select-analisis" data-correct="equilatero">
+                    <option value="">Elige...</option>
+                    <option value="equilatero">Equilátero (3 iguales)</option>
+                    <option value="isosceles">Isósceles (2 iguales)</option>
+                    <option value="escaleno">Escaleno (0 iguales)</option>
+                </select>
+            </div>
+            <div class="caja-frase">Por sus ángulos: 
+                <select class="select-analisis" data-correct="acutangulo">
+                    <option value="">Elige...</option>
+                    <option value="rectangulo">Rectángulo (1 recto)</option>
+                    <option value="acutangulo">Acutángulo (3 agudos)</option>
+                    <option value="obtusangulo">Obtusángulo (1 obtuso)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="75" height="70"><polygon points="15,10 15,60 65,60" fill="#80deea" stroke="#00838f" stroke-width="3"/><polyline points="15,48 27,48 27,60" fill="none" stroke="#d32f2f" stroke-width="2"/></svg>
+            <div class="caja-frase">Por sus lados: 
+                <select class="select-analisis" data-correct="isosceles">
+                    <option value="">Elige...</option>
+                    <option value="equilatero">Equilátero (3 iguales)</option>
+                    <option value="isosceles">Isósceles (2 iguales)</option>
+                    <option value="escaleno">Escaleno (0 iguales)</option>
+                </select>
+            </div>
+            <div class="caja-frase">Por sus ángulos: 
+                <select class="select-analisis" data-correct="rectangulo">
+                    <option value="">Elige...</option>
+                    <option value="rectangulo">Rectángulo (1 recto)</option>
+                    <option value="acutangulo">Acutángulo (3 agudos)</option>
+                    <option value="obtusangulo">Obtusángulo (1 obtuso)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila-analisis">
+            <svg width="85" height="70"><polygon points="8,15 35,60 80,60" fill="#ffcc80" stroke="#ef6c00" stroke-width="3"/></svg>
+            <div class="caja-frase">Por sus lados: 
+                <select class="select-analisis" data-correct="escaleno">
+                    <option value="">Elige...</option>
+                    <option value="equilatero">Equilátero (3 iguales)</option>
+                    <option value="isosceles">Isósceles (2 iguales)</option>
+                    <option value="escaleno">Escaleno (0 iguales)</option>
+                </select>
+            </div>
+            <div class="caja-frase">Por sus ángulos: 
+                <select class="select-analisis" data-correct="obtusangulo">
+                    <option value="">Elige...</option>
+                    <option value="rectangulo">Rectángulo (1 recto)</option>
+                    <option value="acutangulo">Acutángulo (3 agudos)</option>
+                    <option value="obtusangulo">Obtusángulo (1 obtuso)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="boton btn-juego" onclick="comprobarJ6()">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j6"></p>
+        <button id="btn-sig-6" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego7')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego7" class="pantalla">
+        <h2>Nivel 7: Clasificación de cuadriláteros</h2>
+        <p class="instrucciones">🔷 Haz clic en una figura de la izquierda y relaciónala con su definición correcta de la derecha según sus lados paralelos.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match figura-match-j7" onclick="seleccionarItemJ7('paralelogramo', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="52" height="38"><polygon points="12,6 48,6 38,32 2,32" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/></svg>
+                        Paralelogramo
+                    </span>
+                </div>
+                <div class="item-match figura-match-j7" onclick="seleccionarItemJ7('trapecio', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="52" height="38"><polygon points="14,6 38,6 48,32 4,32" fill="#f48fb1" stroke="#ad1457" stroke-width="2.5"/></svg>
+                        Trapecio
+                    </span>
+                </div>
+                <div class="item-match figura-match-j7" onclick="seleccionarItemJ7('trapezoide', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="52" height="38"><polygon points="6,10 44,4 48,32 12,34" fill="#bcaaa4" stroke="#4e342e" stroke-width="2.5"/></svg>
+                        Trapezoide
+                    </span>
+                </div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match-j7" onclick="seleccionarItemJ7('trapecio', this, 'palabra')"><small>Cuadrilátero que tiene solo 2 lados paralelos.</small></div>
+                <div class="item-match palabra-match-j7" onclick="seleccionarItemJ7('trapezoide', this, 'palabra')"><small>Cuadrilátero que no tiene ningún lado paralelo.</small></div>
+                <div class="item-match palabra-match-j7" onclick="seleccionarItemJ7('paralelogramo', this, 'palabra')"><small>Cuadrilátero que tiene los lados paralelos dos a dos.</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j7"></p>
+        <button id="btn-sig-7" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego8')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego8" class="pantalla">
+        <h2>Nivel 8: Clasificación de paralelogramos</h2>
+        <p class="instrucciones">🔶 Haz clic en cada paralelogramo de la izquierda y relaciónalo con su definición exacta de la derecha.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match figura-match-j8" onclick="seleccionarItemJ8('cuadrado', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="38" height="38"><rect x="4" y="4" width="30" height="30" fill="#ce93d8" stroke="#6a1b9a" stroke-width="2.5"/></svg>
+                        Cuadrado
+                    </span>
+                </div>
+                <div class="item-match figura-match-j8" onclick="seleccionarItemJ8('rectangulo', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="48" height="38"><rect x="2" y="7" width="44" height="24" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/></svg>
+                        Rectángulo
+                    </span>
+                </div>
+                <div class="item-match figura-match-j8" onclick="seleccionarItemJ8('rombo', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="38" height="38"><polygon points="19,2 34,19 19,36 4,19" fill="#a5d6a7" stroke="#2e7d32" stroke-width="2.5"/></svg>
+                        Rombo
+                    </span>
+                </div>
+                <div class="item-match figura-match-j8" onclick="seleccionarItemJ8('romboide', this, 'figura')">
+                    <span style="font-weight: bold; color: #006064; display: flex; align-items: center; gap: 10px;">
+                        <svg width="48" height="38"><polygon points="12,7 46,7 36,31 2,31" fill="#ffe082" stroke="#ef6c00" stroke-width="2.5"/></svg>
+                        Romboide
+                    </span>
+                </div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match-j8" onclick="seleccionarItemJ8('rombo', this, 'palabra')"><small>Tiene 4 lados iguales y ángulos iguales dos a dos.</small></div>
+                <div class="item-match palabra-match-j8" onclick="seleccionarItemJ8('cuadrado', this, 'palabra')"><small>Tiene 4 lados iguales y 4 ángulos rectos.</small></div>
+                <div class="item-match palabra-match-j8" onclick="seleccionarItemJ8('romboide', this, 'palabra')"><small>Tiene lados iguales dos a dos y ángulos iguales dos a dos.</small></div>
+                <div class="item-match palabra-match-j8" onclick="seleccionarItemJ8('rectangulo', this, 'palabra')"><small>Tiene lados iguales dos a dos y 4 ángulos rectos.</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j8"></p>
+        <button id="btn-sig-8" class="boton btn-siguiente" style="background-color: #9c27b0; box-shadow: 0px 4px 0px #6a1b9a;" onclick="mostrarResultados()">Ver Resultados Finales 🏆</button>
+    </div>
+
+    <div id="pantalla-resultados" class="pantalla">
+        <div style="display:none;" id="cabecera-impresion">
+            <h1>INFORME DE EVALUACIÓN - UNIDAD 4</h1>
+            <h2>Matemáticas 4º de Primaria (Andalucía) - Ángulos y Polígonos</h2>
+        </div>
+        <h1 id="titulo-resultados">¡Reto Superado!</h1>
+        <div id="caja-datos-alumno" class="datos-alumno">
+            <input type="text" id="input-nombre-alumno" class="input-nombre" placeholder="Escribe tu nombre y apellidos" onkeyup="actualizarNombreImpresion()">
+            <div id="nombre-impresion"><b>ALUMNO/A:</b> <span id="nombre-texto"></span></div>
+        </div>
+        <div class="resultado-box">
+            <div class="nota-final" id="nota-numero">-- / 10</div>
+            <p id="nota-mensaje"></p>
+        </div>
+        <h2>Estadísticas por nivel (Unidad 4):</h2>
+        <ul class="lista-stats">
+            <li><span>📐 Nivel 1: Ángulos y sus tipos:</span> <span id="stat-j1">0/2</span></li>
+            <li><span>⬡ Nivel 2: Clasificación de Polígonos (3 a 10 lados):</span> <span id="stat-j2">0/2</span></li>
+            <li><span>✏️ Nivel 3: Elementos, Diagonales y Polígonos Regulares:</span> <span id="stat-j3">0/2</span></li>
+            <li><span>📏 Nivel 4: Perímetro de un Polígono:</span> <span id="stat-j4">0/2</span></li>
+            <li><span>🟦 Nivel 5: Área con un Cuadrado Unidad:</span> <span id="stat-j5">0/2</span></li>
+            <li><span>🔺 Nivel 6: Clasificación de Triángulos (Lados y Ángulos):</span> <span id="stat-j6">0/2</span></li>
+            <li><span>🔷 Nivel 7: Clasificación de Cuadriláteros:</span> <span id="stat-j7">0/2</span></li>
+            <li><span>🔶 Nivel 8: Clasificación de Paralelogramos:</span> <span id="stat-j8">0/2</span></li>
+        </ul>
+        <div class="rubrica-box">
+            <h3>Criterios de Calificación (CE 5 · Criterio 5.1):</h3>
+            <ul>
+                <li>Cada uno de los 8 niveles evalúa un saber básico de la Unidad 4 (2 puntos por nivel, escalados proporcionalmente a una calificación final sobre 10).</li>
+                <li>En los niveles interactivos de asociación (1, 2, 7 y 8), las parejas unidas sin errores previos obtienen la puntuación íntegra; los fallos penalizan objetivamente el ítem.</li>
+                <li>En los niveles analíticos de respuesta (3, 4, 5 y 6), cada casilla o desplegable correcto suma de forma proporcional. En el cálculo de perímetros (Nivel 4) se respeta la propiedad conmutativa de la suma.</li>
+            </ul>
+        </div>
+        <div id="botones-finales">
+            <button class="boton btn-volver" onclick="location.reload()">🔄 Reiniciar</button>
+            <button id="btn-generar-pdf" class="boton btn-pdf" style="display:none;" onclick="window.print()">📥 Generar Informe</button>
+        </div>
+    </div>
+
+    <script>
+        let modoActual = '';
+        let puntos = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0, j7: 0, j8: 0 };
+        const MAX = 2;
+
+        function irPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+
+        function iniciarAventura(modo) {
+            modoActual = modo;
+            irPantalla('pantalla-juego1');
+        }
+
+        let fig1 = null, pal1 = null, ok1 = 0, fallos1 = {agudo:0, recto:0, obtuso:0, llano:0};
+        function seleccionarItem(tipo, el, cat) {
+            if(el.classList.contains('resuelto')) return;
+            if(cat==='figura') { document.querySelectorAll('.figura-match').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); fig1={tipo,el}; }
+            else { document.querySelectorAll('.palabra-match').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); pal1={tipo,el}; }
+            if(fig1 && pal1) {
+                if(fig1.tipo === pal1.tipo) {
+                    fig1.el.classList.add('resuelto'); pal1.el.classList.add('resuelto');
+                    if(fallos1[fig1.tipo]===0) puntos.j1 += (2 / 4);
+                    ok1++; fig1=null; pal1=null;
+                    if(ok1===4) { 
+                        puntos.j1 = Math.min(2, Math.round(puntos.j1 * 100) / 100);
+                        document.getElementById('mensaje-j1').textContent='¡Excelente! Clasificas perfectamente los ángulos.'; 
+                        document.getElementById('mensaje-j1').style.color = '#4caf50';
+                        document.getElementById('btn-sig-1').style.display='block'; 
+                    }
+                } else {
+                    if(fig1) fallos1[fig1.tipo]++;
+                    el.classList.add('error-anim'); setTimeout(()=>el.classList.remove('error-anim'),400);
+                    fig1=null; pal1=null; document.querySelectorAll('.item-match').forEach(x=>x.classList.remove('seleccionado'));
+                }
+            }
+        }
+
+        let fig2 = null, pal2 = null, ok2 = 0;
+        let fallos2 = { triangulo:0, cuadrilatero:0, pentagono:0, hexagono:0, heptagono:0, octogono:0, eneagono:0, decagono:0 };
+        function seleccionarItemJ2(tipo, el, cat) {
+            if(el.classList.contains('resuelto')) return;
+            if(cat==='figura') { document.querySelectorAll('.figura-match-j5').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); fig2={tipo,el}; }
+            else { document.querySelectorAll('.palabra-match-j5').forEach(x=>x.classList.remove('seleccionado')); el.classList.add('seleccionado'); pal2={tipo,el}; }
+            if(fig2 && pal2) {
+                if(fig2.tipo === pal2.tipo) {
+                    fig2.el.classList.add('resuelto'); pal2.el.classList.add('resuelto');
+                    if(fallos2[fig2.tipo]===0) puntos.j2 += (2 / 8);
+                    ok2++; fig2=null; pal2=null;
+                    if(ok2===8) { 
+                        puntos.j2 = Math.min(2, Math.round(puntos.j2 * 100) / 100);
+                        document.getElementById('mensaje-j2').textContent='¡Genial! Dominas todos los polígonos de 3 a 10 lados. 🏆'; 
+                        document.getElementById('mensaje-j2').style.color = '#4caf50';
+                        document.getElementById('btn-sig-2').style.display='block'; 
+                    }
+                } else {
+                    if(fig2) fallos2[fig2.tipo]++;
+                    el.classList.add('error-anim'); setTimeout(()=>el.classList.remove('error-anim'),400);
+                    fig2=null; pal2=null; document.querySelectorAll('.item-match-j5').forEach(x=>x.classList.remove('seleccionado'));
+                }
+            }
+        }
+
+        function validarCampos(containerId, mensajeId, btnSigId, puntoKey) {
+            let aciertos = 0;
+            let campos = document.querySelectorAll(`#${containerId} .input-analisis, #${containerId} .select-analisis`);
+            let totalCampos = campos.length;
+            campos.forEach(c => {
+                if(c.value.trim().toLowerCase() === c.dataset.correct.toLowerCase()) { 
+                    c.classList.remove('input-error');
+                    c.classList.add('input-correcto'); 
+                    aciertos++; 
+                } else { 
+                    c.classList.add('input-error'); 
+                    setTimeout(()=>c.classList.remove('input-error'),400); 
+                }
+            });
+            puntos[puntoKey] = (aciertos / totalCampos) * MAX;
+            if(aciertos === totalCampos) {
+                puntos[puntoKey] = 2;
+                document.getElementById(mensajeId).textContent = '¡Todo correcto! Pasas al siguiente reto. 🌟';
+                document.getElementById(mensajeId).style.color = '#4caf50';
+                document.getElementById(btnSigId).style.display = 'block';
+            } else {
+                document.getElementById(mensajeId).textContent = 'Revisa las casillas marcadas en rojo. ¡Tú puedes!';
+                document.getElementById(mensajeId).style.color = '#f44336';
+            }
+        }
+
+        function comprobarJ3() { validarCampos('pantalla-juego3', 'mensaje-j3', 'btn-sig-3', 'j3'); }
+
+        function comprobarJ4() {
+            let okA = false, okB = false;
+
+            let inputsLadosA = Array.from(document.querySelectorAll('.input-j4-a-lado'));
+            let valoresA = inputsLadosA.map(inp => parseInt(inp.value.trim()) || 0).sort((a, b) => a - b);
+            let correctosA = [3, 4, 5];
+            let inputTotalA = document.getElementById('input-j4-a-total');
+            let totalA = parseInt(inputTotalA.value.trim()) || 0;
+            let ladosA_ok = JSON.stringify(valoresA) === JSON.stringify(correctosA);
+
+            if (ladosA_ok && totalA === 12) {
+                inputsLadosA.forEach(inp => { inp.classList.remove('input-error'); inp.classList.add('input-correcto'); });
+                inputTotalA.classList.remove('input-error'); inputTotalA.classList.add('input-correcto');
+                okA = true;
+            } else {
+                inputsLadosA.forEach(inp => {
+                    let v = parseInt(inp.value.trim()) || 0;
+                    if(![3, 4, 5].includes(v)) { inp.classList.add('input-error'); setTimeout(() => inp.classList.remove('input-error'), 400); }
+                });
+                if (totalA !== 12) { inputTotalA.classList.add('input-error'); setTimeout(() => inputTotalA.classList.remove('input-error'), 400); }
+            }
+
+            let inputsLadosB = Array.from(document.querySelectorAll('.input-j4-b-lado'));
+            let valoresB = inputsLadosB.map(inp => parseInt(inp.value.trim()) || 0).sort((a, b) => a - b);
+            let correctosB = [3, 3, 4, 6];
+            let inputTotalB = document.getElementById('input-j4-b-total');
+            let totalB = parseInt(inputTotalB.value.trim()) || 0;
+            let ladosB_ok = JSON.stringify(valoresB) === JSON.stringify(correctosB);
+
+            if (ladosB_ok && totalB === 16) {
+                inputsLadosB.forEach(inp => { inp.classList.remove('input-error'); inp.classList.add('input-correcto'); });
+                inputTotalB.classList.remove('input-error'); inputTotalB.classList.add('input-correcto');
+                okB = true;
+            } else {
+                inputsLadosB.forEach(inp => {
+                    let v = parseInt(inp.value.trim()) || 0;
+                    if(![3, 4, 6].includes(v)) { inp.classList.add('input-error'); setTimeout(() => inp.classList.remove('input-error'), 400); }
+                });
+                if (totalB !== 16) { inputTotalB.classList.add('input-error'); setTimeout(() => inputTotalB.classList.remove('input-error'), 400); }
+            }
+
+            let parcial = 0;
+            if(ladosA_ok) parcial += 0.5;
+            if(totalA === 12) parcial += 0.5;
+            if(ladosB_ok) parcial += 0.5;
+            if(totalB === 16) parcial += 0.5;
+            puntos.j4 = parcial;
+
+            if (okA && okB) {
+                puntos.j4 = 2;
+                document.getElementById('mensaje-j4').textContent = '¡Impresionante! Has calculado los perímetros a la perfección. 🌟';
+                document.getElementById('mensaje-j4').style.color = '#4caf50';
+                document.getElementById('btn-sig-4').style.display = 'block';
+            } else {
+                document.getElementById('mensaje-j4').textContent = 'Revisa las medidas de los lados o la suma final. ¡Sigue intentándolo!';
+                document.getElementById('mensaje-j4').style.color = '#f44336';
+            }
+        }
+
+        function comprobarJ5() { validarCampos('pantalla-juego5', 'mensaje-j5', 'btn-sig-5', 'j5'); }
+        function comprobarJ6() { validarCampos('pantalla-juego6', 'mensaje-j6', 'btn-sig-6', 'j6'); }
+
+        let fig7 = null, pal7 = null, ok7 = 0;
+        let fallos7 = { paralelogramo: 0, trapecio: 0, trapezoide: 0 };
+        function seleccionarItemJ7(tipo, el, cat) {
+            if(el.classList.contains('resuelto')) return;
+            if(cat === 'figura') { 
+                document.querySelectorAll('.figura-match-j7').forEach(x => x.classList.remove('seleccionado')); 
+                el.classList.add('seleccionado'); 
+                fig7 = { tipo, el }; 
+            } else { 
+                document.querySelectorAll('.palabra-match-j7').forEach(x => x.classList.remove('seleccionado')); 
+                el.classList.add('seleccionado'); 
+                pal7 = { tipo, el }; 
+            }
+            if(fig7 && pal7) {
+                if(fig7.tipo === pal7.tipo) {
+                    fig7.el.classList.add('resuelto'); 
+                    pal7.el.classList.add('resuelto');
+                    if(fallos7[fig7.tipo] === 0) puntos.j7 += (2 / 3);
+                    ok7++; fig7 = null; pal7 = null;
+                    if(ok7 === 3) { 
+                        puntos.j7 = Math.min(2, Math.round(puntos.j7 * 100) / 100);
+                        document.getElementById('mensaje-j7').textContent = '¡Muy bien! Clasificas todos los cuadriláteros según sus lados paralelos. 🌟'; 
+                        document.getElementById('mensaje-j7').style.color = '#4caf50';
+                        document.getElementById('btn-sig-7').style.display = 'block'; 
+                    }
+                } else {
+                    if(fig7) fallos7[fig7.tipo]++;
+                    el.classList.add('error-anim'); setTimeout(() => el.classList.remove('error-anim'), 400);
+                    fig7 = null; pal7 = null; 
+                    document.querySelectorAll('#pantalla-juego7 .item-match').forEach(x => x.classList.remove('seleccionado'));
+                }
+            }
+        }
+
+        let fig8 = null, pal8 = null, ok8 = 0;
+        let fallos8 = { cuadrado: 0, rectangulo: 0, rombo: 0, romboide: 0 };
+        function seleccionarItemJ8(tipo, el, cat) {
+            if(el.classList.contains('resuelto')) return;
+            if(cat === 'figura') { 
+                document.querySelectorAll('.figura-match-j8').forEach(x => x.classList.remove('seleccionado')); 
+                el.classList.add('seleccionado'); 
+                fig8 = { tipo, el }; 
+            } else { 
+                document.querySelectorAll('.palabra-match-j8').forEach(x => x.classList.remove('seleccionado')); 
+                el.classList.add('seleccionado'); 
+                pal8 = { tipo, el }; 
+            }
+            if(fig8 && pal8) {
+                if(fig8.tipo === pal8.tipo) {
+                    fig8.el.classList.add('resuelto'); 
+                    pal8.el.classList.add('resuelto');
+                    if(fallos8[fig8.tipo] === 0) puntos.j8 += (2 / 4);
+                    ok8++; fig8 = null; pal8 = null;
+                    if(ok8 === 4) { 
+                        puntos.j8 = Math.min(2, Math.round(puntos.j8 * 100) / 100);
+                        document.getElementById('mensaje-j8').textContent = '¡Fantástico! Dominas todos los tipos de paralelogramos. 🏆'; 
+                        document.getElementById('mensaje-j8').style.color = '#4caf50';
+                        document.getElementById('btn-sig-8').style.display = 'block'; 
+                    }
+                } else {
+                    if(fig8) fallos8[fig8.tipo]++;
+                    el.classList.add('error-anim'); setTimeout(() => el.classList.remove('error-anim'), 400);
+                    fig8 = null; pal8 = null; 
+                    document.querySelectorAll('#pantalla-juego8 .item-match').forEach(x => x.classList.remove('seleccionado'));
+                }
+            }
+        }
+
+        function mostrarResultados() {
+            irPantalla('pantalla-resultados');
+            let totalSumado = Object.values(puntos).reduce((a,b)=>a+b,0);
+            let total = (totalSumado / 16) * 10;
+            total = Math.max(0, Math.min(10, Math.round(total * 10) / 10));
+            document.getElementById('nota-numero').textContent = `${total.toFixed(1)} / 10`;
+            
+            let msjNota = document.getElementById('nota-mensaje');
+            if(total >= 9) { msjNota.textContent = "¡Sobresaliente! Dominas toda la Unidad 4 de Geometría. 💎"; msjNota.style.color = "#2e7d32"; }
+            else if(total >= 7) { msjNota.textContent = "¡Notable! Tienes muy bien asentados los ángulos y polígonos. ⭐"; msjNota.style.color = "#00838f"; }
+            else if(total >= 5) { msjNota.textContent = "¡Bien! Sigue practicando los criterios de clasificación. 👍"; msjNota.style.color = "#f57c00"; }
+            else { msjNota.textContent = "Necesitas repasar los conceptos de la Unidad 4 e intentarlo de nuevo. 📚"; msjNota.style.color = "#d32f2f"; }
+
+            document.getElementById('stat-j1').textContent = `${puntos.j1.toFixed(1)} / 2`;
+            document.getElementById('stat-j2').textContent = `${puntos.j2.toFixed(1)} / 2`;
+            document.getElementById('stat-j3').textContent = `${puntos.j3.toFixed(1)} / 2`;
+            document.getElementById('stat-j4').textContent = `${puntos.j4.toFixed(1)} / 2`;
+            document.getElementById('stat-j5').textContent = `${puntos.j5.toFixed(1)} / 2`;
+            document.getElementById('stat-j6').textContent = `${puntos.j6.toFixed(1)} / 2`;
+            document.getElementById('stat-j7').textContent = `${puntos.j7.toFixed(1)} / 2`;
+            document.getElementById('stat-j8').textContent = `${puntos.j8.toFixed(1)} / 2`;
+
+            if(modoActual==='evaluacion') {
+                document.getElementById('caja-datos-alumno').style.display='block';
+                document.getElementById('btn-generar-pdf').style.display='inline-block';
+            }
+        }
+
+        function actualizarNombreImpresion() { document.getElementById('nombre-texto').textContent = document.getElementById('input-nombre-alumno').value; }
+    </script>
+</body>
+</html>

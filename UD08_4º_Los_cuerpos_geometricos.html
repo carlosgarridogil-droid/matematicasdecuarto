@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los cuerpos geométricos - 4º Primaria (Andalucía)</title>
+    <style>
+        /* --- CSS (DISEÑO Y ESTILOS IDÉNTICOS AL MODELO DE REFERENCIA) --- */
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 { color: #006064; font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #00838f; }
+
+        .pantalla {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 850px;
+            margin: 0 auto;
+            animation: aparecer 0.5s ease-in-out;
+        }
+
+        .pantalla.activa { display: flex; }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ESTILOS PANTALLA DE INICIO --- */
+        .panel-amarillo {
+            background-color: #fffde7;
+            border: 5px solid #fbc02d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            box-shadow: 0px 8px 20px rgba(251, 192, 45, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .contenedor-titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .etiqueta-visual {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            border: 3px solid #f44336;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .etiqueta-visual.derecha { transform: rotate(5deg); color: #1976d2; border-color: #2196f3; }
+
+        .titulo-principal {
+            font-size: 46px;
+            font-weight: 900;
+            color: white;
+            text-shadow: -3px -3px 0 #00838f, 3px -3px 0 #00838f, -3px 3px 0 #00838f, 3px 3px 0 #00838f, 4px 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .curriculo-box {
+            background-color: white;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.05);
+        }
+
+        .curriculo-box h3 { color: #e65100; margin-top: 0; font-size: 17px; margin-bottom: 4px;}
+        .curriculo-box p { font-size: 14px; color: #555; line-height: 1.4; margin-top: 0; margin-bottom: 10px; text-align: justify;}
+        
+        .iconos-3d { font-size: 50px; letter-spacing: 20px; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .firma { font-size: 18px; font-weight: bold; color: #5e35b1; margin-bottom: 20px; }
+
+        .contenedor-botones-inicio { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-entrenamiento { background-color: #4caf50; box-shadow: 0px 4px 0px #2e7d32; font-size: 22px; padding: 15px 30px; }
+        .btn-evaluacion { background-color: #f44336; box-shadow: 0px 4px 0px #c62828; font-size: 22px; padding: 15px 30px; }
+
+        /* Botones Generales */
+        .boton {
+            padding: 15px 30px; font-size: 20px; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer; transition: transform 0.2s;
+            margin: 10px; font-family: 'Comic Sans MS', sans-serif;
+        }
+        .boton:hover { transform: scale(1.05); }
+        .boton:active { transform: scale(0.95); }
+        
+        .btn-juego { background-color: #ff9800; box-shadow: 0px 4px 0px #e65100; }
+        .btn-siguiente { background-color: #2196f3; box-shadow: 0px 4px 0px #1976d2; display: none; margin-top: 20px; font-size: 22px; animation: latir 1.5s infinite;}
+        .btn-volver { background-color: #757575; box-shadow: 0px 4px 0px #424242; font-size: 18px; margin-top: 20px; }
+        .btn-pdf { background-color: #e91e63; box-shadow: 0px 4px 0px #ad1457; font-size: 22px; }
+
+        @keyframes latir { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Estilos Unir Columnas */
+        .contenedor-unir { display: flex; justify-content: space-around; width: 100%; margin-top: 20px; gap: 20px; }
+        .columna-unir { display: flex; flex-direction: column; gap: 15px; width: 46%; }
+        .item-match { padding: 12px; border: 4px solid #e0e0e0; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 75px; box-sizing: border-box; font-size: 17px; font-weight: bold; color: #006064; }
+        .palabra-match { border-radius: 30px; font-size: 16px; font-weight: bold; color: #5e35b1; border-color: #b39ddb; background-color: #f3e5f5; text-align: center; flex-direction: column; gap: 4px; padding: 12px;}
+        .palabra-match small { font-weight: normal; color: #444; font-size: 14px; }
+        .item-match.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 15px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.6; pointer-events: none; transform: scale(0.95); }
+
+        /* Estilos Tablas e Inputs */
+        .fila-analisis { display: flex; align-items: center; justify-content: space-between; background: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 15px 20px; margin-bottom: 15px; width: 95%; max-width: 800px; flex-wrap: wrap; gap: 10px;}
+        .caja-frase { font-size: 17px; font-weight: bold; color: #4a148c; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left;}
+        .input-analisis { width: 95px; font-size: 19px; text-align: center; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 5px; outline: none; transition: 0.3s; background: white;}
+        .select-analisis { font-size: 16px; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 6px 10px; outline: none; background: white; color: #4a148c; font-weight: bold; cursor: pointer; }
+        .input-analisis:focus, .select-analisis:focus { border-color: #ff9800; box-shadow: 0 0 10px #ff9800; }
+        .input-correcto { border-color: #4caf50 !important; background-color: #e8f5e9 !important; color: #2e7d32 !important; pointer-events: none;}
+        .input-error { border-color: #f44336 !important; background-color: #ffcdd2 !important; animation: vibrar 0.4s;}
+        .mensajes { font-size: 18px; font-weight: bold; margin-top: 10px; min-height: 25px; }
+
+        @keyframes vibrar { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: vibrar 0.4s; border-color: #f44336 !important; background-color: #ffebee !important; }
+
+        /* Resultados e Informe */
+        .resultado-box { background-color: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 20px; width: 80%; margin: 20px 0; }
+        .nota-final { font-size: 60px; font-weight: bold; color: #6a1b9a; margin: 10px 0; }
+        .lista-stats { text-align: left; font-size: 17px; list-style-type: none; padding: 0; width: 100%;}
+        .lista-stats li { margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 5px solid #ab47bc; display: flex; justify-content: space-between;}
+        
+        .datos-alumno { display: none; margin-top: 20px; padding: 20px; background-color: #e1bee7; border-radius: 10px; border: 2px dashed #9c27b0; }
+        .input-nombre { font-size: 20px; padding: 10px; border-radius: 8px; border: 2px solid #8e24aa; font-family: 'Comic Sans MS', sans-serif; text-align: center; width: 80%; max-width: 300px; margin-bottom: 15px;}
+
+        .rubrica-box { background-color: #e1f5fe; border-left: 6px solid #03a9f4; padding: 15px 20px; margin: 10px auto; border-radius: 10px; text-align: left; font-size: 14px; width: 90%; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        .rubrica-box h3 { color: #0277bd; margin-top: 0; font-size: 17px; }
+
+        @media print {
+            body { background-color: white; }
+            .pantalla { box-shadow: none; max-width: 100%; }
+            .boton, .btn-volver, #botones-finales, .instrucciones { display: none !important; }
+            #cabecera-impresion { display: block !important; }
+            #nombre-impresion { display: block !important; border-bottom: 2px solid #000; }
+            .fila-analisis { border: 2px solid #000; background: none; }
+            .input-analisis, .select-analisis { border: none; border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="panel-amarillo">
+            <div class="contenedor-titulo">
+                <div class="etiqueta-visual">4º PRIMARIA</div>
+                <h1 class="titulo-principal">Los cuerpos geométricos</h1>
+                <div class="etiqueta-visual derecha">Unidad 8 · Andalucía</div>
+            </div>
+            <div class="curriculo-box">
+                <h3>Competencia Específica 5 (LOMLOE - Orden 30 de mayo de 2023):</h3>
+                <p>Reconocer y utilizar conexiones entre las diferentes ideas matemáticas, así como identificar las matemáticas implicadas en otras áreas o en la vida cotidiana, interrelacionando conceptos y procedimientos para interpretar situaciones y estructuras del medio.</p>
+                <h3>Criterio de Evaluación 5.1 (2.º Ciclo):</h3>
+                <p><b>MAT.2.5.1.</b> Realizar conexiones entre los diferentes elementos matemáticos aplicando conocimientos y experiencias propios (identificación y clasificación de prismas, pirámides, cuerpos redondos y sus elementos: bases, caras laterales, vértices y aristas).</p>
+            </div>
+            <div class="iconos-3d">🧊 🌐 🔺</div>
+            <div class="firma">Matemáticas 4º Primaria · Proyecto Construyendo Mundos</div>
+            <div class="contenedor-botones-inicio">
+                <button class="boton btn-entrenamiento" onclick="iniciarAventura('entrenamiento')">🕹️ Modo Entrenamiento</button>
+                <button class="boton btn-evaluacion" onclick="iniciarAventura('evaluacion')">📝 Modo Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-juego1" class="pantalla">
+        <h2>Nivel 1: Poliedros vs. Cuerpos redondos</h2>
+        <p class="instrucciones">🧊 Relaciona cada objeto o cuerpo con su grupo geométrico.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j1" onclick="selMatch(1, 'p1', this, 'fig')">Dado y caja de zapatos</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'r1', this, 'fig')">Lata de refresco y balón</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'p2', this, 'fig')">Pirámide de Egipto</div>
+                <div class="item-match fig-j1" onclick="selMatch(1, 'r2', this, 'fig')">Cucurucho de helado</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'r1', this, 'pal')"><b>Cuerpos redondos</b><small>Tienen alguna superficie curva</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'r2', this, 'pal')"><b>Cuerpos redondos</b><small>Tiene base circular y superficie lateral curva</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'p1', this, 'pal')"><b>Poliedros</b><small>Todas sus caras son polígonos planos</small></div>
+                <div class="item-match palabra-match pal-j1" onclick="selMatch(1, 'p2', this, 'pal')"><b>Poliedros</b><small>Tiene caras planas triangulares</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j1"></p>
+        <button id="btn-sig-1" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego2')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego2" class="pantalla">
+        <h2>Nivel 2: Los prismas y sus elementos</h2>
+        <p class="instrucciones">📦 Relaciona cada elemento de un prisma con su definición.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j2" onclick="selMatch(2, 'b', this, 'fig')">Bases</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 'cl', this, 'fig')">Caras laterales</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 'ar', this, 'fig')">Aristas</div>
+                <div class="item-match fig-j2" onclick="selMatch(2, 've', this, 'fig')">Vértices</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'cl', this, 'pal')"><b>Son siempre paralelogramos</b><small>Tantas como lados tiene la base</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 've', this, 'pal')"><b>Puntos donde se unen tres o más aristas</b><small>Esquinas del prisma</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'b', this, 'pal')"><b>Dos polígonos iguales y paralelos</b><small>Dan nombre al prisma</small></div>
+                <div class="item-match palabra-match pal-j2" onclick="selMatch(2, 'ar', this, 'pal')"><b>Segmentos donde se unen dos caras</b><small>Lados de las caras</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j2"></p>
+        <button id="btn-sig-2" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego3')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego3" class="pantalla">
+        <h2>Nivel 3: Clasificación de los prismas según su base</h2>
+        <p class="instrucciones">🏛️ Cuenta las caras, vértices y aristas de cada prisma.</p>
+        <div class="fila-analisis">
+            <span>Prisma <b>triangular</b> (base triángulo): ¿Cuántas caras laterales tiene?</span>
+            <div class="caja-frase">Caras laterales: <input type="number" class="input-analisis" data-correct="3"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Prisma <b>cuadrangular</b> (cubo/ortoedro): ¿Cuántas caras tiene en total?</span>
+            <div class="caja-frase">Total caras: <input type="number" class="input-analisis" data-correct="6"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Prisma <b>pentagonal</b> (base pentágono): ¿Cuántos vértices tiene?</span>
+            <div class="caja-frase">Vértices: <input type="number" class="input-analisis" data-correct="10"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Prisma <b>hexagonal</b> (base hexágono): ¿Cuántas aristas tiene?</span>
+            <div class="caja-frase">Aristas: <input type="number" class="input-analisis" data-correct="18"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(3, '¡Genial! Clasificas todos los prismas con precisión.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j3"></p>
+        <button id="btn-sig-3" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego4')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego4" class="pantalla">
+        <h2>Nivel 4: Las pirámides y sus elementos</h2>
+        <p class="instrucciones">🔺 Relaciona cada característica de las pirámides con su descripción.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j4" onclick="selMatch(4, 'b', this, 'fig')">Base de la pirámide</div>
+                <div class="item-match fig-j4" onclick="selMatch(4, 'cl', this, 'fig')">Caras laterales</div>
+                <div class="item-match fig-j4" onclick="selMatch(4, 'cu', this, 'fig')">Vértice o cúspide</div>
+                <div class="item-match fig-j4" onclick="selMatch(4, 'no', this, 'fig')">Nombre de la pirámide</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j4" onclick="selMatch(4, 'cl', this, 'pal')"><b>Son siempre TRIÁNGULOS</b><small>Se juntan en un punto superior</small></div>
+                <div class="item-match palabra-match pal-j4" onclick="selMatch(4, 'no', this, 'pal')"><b>Depende del polígono de su base</b><small>Ej.: Pirámide cuadrangular</small></div>
+                <div class="item-match palabra-match pal-j4" onclick="selMatch(4, 'b', this, 'pal')"><b>Tiene solo UNA base poligonal</b><small>Puede ser triángulo, cuadrado, pentágono...</small></div>
+                <div class="item-match palabra-match pal-j4" onclick="selMatch(4, 'cu', this, 'pal')"><b>Punto común de todas las caras laterales</b><small>Está frente a la base</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j4"></p>
+        <button id="btn-sig-4" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego5')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego5" class="pantalla">
+        <h2>Nivel 5: Clasificación de las pirámides</h2>
+        <p class="instrucciones">📐 Indica los elementos de cada pirámide según su base.</p>
+        <div class="fila-analisis">
+            <span>Pirámide <b>triangular</b>: ¿Cuántas caras tiene en total (base + laterales)?</span>
+            <div class="caja-frase">Total caras: <input type="number" class="input-analisis" data-correct="4"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Pirámide <b>cuadrangular</b>: ¿Cuántos vértices tiene en total?</span>
+            <div class="caja-frase">Vértices: <input type="number" class="input-analisis" data-correct="5"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Pirámide <b>pentagonal</b>: ¿Cuántas aristas tiene en total?</span>
+            <div class="caja-frase">Aristas: <input type="number" class="input-analisis" data-correct="10"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(5, '¡Estupendo! Calculas vértices, caras y aristas de pirámides.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j5"></p>
+        <button id="btn-sig-5" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego6')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego6" class="pantalla">
+        <h2>Nivel 6: Cilindro, cono y esfera</h2>
+        <p class="instrucciones">🌐 Une cada cuerpo redondo con sus elementos característicos.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j6" onclick="selMatch(6, 'cil', this, 'fig')">Cilindro</div>
+                <div class="item-match fig-j6" onclick="selMatch(6, 'con', this, 'fig')">Cono</div>
+                <div class="item-match fig-j6" onclick="selMatch(6, 'esf', this, 'fig')">Esfera</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j6" onclick="selMatch(6, 'esf', this, 'pal')"><b>Sin bases ni vértices</b><small>Toda su superficie es curva</small></div>
+                <div class="item-match palabra-match pal-j6" onclick="selMatch(6, 'cil', this, 'pal')"><b>2 bases circulares iguales</b><small>Y una superficie lateral curva</small></div>
+                <div class="item-match palabra-match pal-j6" onclick="selMatch(6, 'con', this, 'pal')"><b>1 base circular y 1 vértice</b><small>Y una superficie lateral curva</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j6"></p>
+        <button id="btn-sig-6" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego7')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego7" class="pantalla">
+        <h2>Nivel 7: Desarrollos planos de cuerpos geométricos</h2>
+        <p class="instrucciones">🗺️ Identifica qué cuerpo se forma al plegar cada desarrollo plano.</p>
+        <div class="fila-analisis">
+            <span>6 cuadrados iguales unidos en cruz forman un:</span>
+            <div class="caja-frase">Cuerpo: <select class="select-analisis" data-correct="cubo"><option value="">Elige...</option><option value="cubo">Cubo (prisma cuadrangular)</option><option value="piramide">Pirámide cuadrangular</option><option value="cilindro">Cilindro</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>1 cuadrado en el centro y 4 triángulos alrededor forman una:</span>
+            <div class="caja-frase">Cuerpo: <select class="select-analisis" data-correct="piramide"><option value="">Elige...</option><option value="cubo">Cubo</option><option value="piramide">Pirámide cuadrangular</option><option value="cono">Cono</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>1 rectángulo y 2 círculos iguales en los extremos forman un:</span>
+            <div class="caja-frase">Cuerpo: <select class="select-analisis" data-correct="cilindro"><option value="">Elige...</option><option value="cilindro">Cilindro</option><option value="cono">Cono</option><option value="esfera">Esfera</option></select></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(7, '¡Muy bien! Visualizas los desarrollos planos en 3D.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j7"></p>
+        <button id="btn-sig-7" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego8')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego8" class="pantalla">
+        <h2>Nivel 8: Adivina el cuerpo geométrico</h2>
+        <p class="instrucciones">🔍 Lee cada pista y elige el cuerpo geométrico correcto.</p>
+        <div class="fila-analisis">
+            <span>Tengo 2 bases pentagonales y 5 caras laterales rectangulares. Soy un:</span>
+            <div class="caja-frase">Cuerpo: <select class="select-analisis" data-correct="prisma_p"><option value="">Elige...</option><option value="prisma_p">Prisma pentagonal</option><option value="piramide_p">Pirámide pentagonal</option><option value="cilindro">Cilindro</option></select></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Tengo 1 base circular, 1 vértice y 1 superficie lateral curva. Soy un:</span>
+            <div class="caja-frase">Cuerpo: <select class="select-analisis" data-correct="cono"><option value="">Elige...</option><option value="cono">Cono</option><option value="cilindro">Cilindro</option><option value="esfera">Esfera</option></select></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(8, '¡Reto superado! Dominas la Unidad 8. 🏆')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j8"></p>
+        <button id="btn-sig-8" class="boton btn-siguiente" style="background-color: #9c27b0; box-shadow: 0px 4px 0px #6a1b9a;" onclick="mostrarResultados()">Ver Resultados Finales 🏆</button>
+    </div>
+
+    <div id="pantalla-resultados" class="pantalla">
+        <div style="display:none;" id="cabecera-impresion">
+            <h1>INFORME DE EVALUACIÓN - UNIDAD 8</h1>
+            <h2>Matemáticas 4º de Primaria (Andalucía) - Los cuerpos geométricos</h2>
+        </div>
+        <h1 id="titulo-resultados">¡Reto Superado!</h1>
+        <div id="caja-datos-alumno" class="datos-alumno">
+            <input type="text" id="input-nombre-alumno" class="input-nombre" placeholder="Escribe tu nombre y apellidos" onkeyup="actualizarNombreImpresion()">
+            <div id="nombre-impresion"><b>ALUMNO/A:</b> <span id="nombre-texto"></span></div>
+        </div>
+        <div class="resultado-box">
+            <div class="nota-final" id="nota-numero">-- / 10</div>
+            <p id="nota-mensaje"></p>
+        </div>
+        <h2>Estadísticas por nivel (Unidad 8):</h2>
+        <ul class="lista-stats">
+            <li><span>🧊 Nivel 1: Poliedros y cuerpos redondos:</span> <span id="stat-j1">0/2</span></li>
+            <li><span>📦 Nivel 2: Elementos de los prismas:</span> <span id="stat-j2">0/2</span></li>
+            <li><span>🏛️ Nivel 3: Clasificación de prismas:</span> <span id="stat-j3">0/2</span></li>
+            <li><span>🔺 Nivel 4: Elementos de las pirámides:</span> <span id="stat-j4">0/2</span></li>
+            <li><span>📐 Nivel 5: Clasificación de pirámides:</span> <span id="stat-j5">0/2</span></li>
+            <li><span>🌐 Nivel 6: Cuerpos redondos:</span> <span id="stat-j6">0/2</span></li>
+            <li><span>🗺️ Nivel 7: Desarrollos planos:</span> <span id="stat-j7">0/2</span></li>
+            <li><span>🔍 Nivel 8: Reto detective 3D:</span> <span id="stat-j8">0/2</span></li>
+        </ul>
+        <div class="rubrica-box">
+            <h3>Criterios de Calificación (MAT.2.5.1.):</h3>
+            <ul>
+                <li>Cada uno de los 8 niveles evalúa un saber básico de la Unidad 8 (2 puntos por nivel, escalados proporcionalmente a una calificación final sobre 10).</li>
+                <li>En los niveles interactivos de asociación, las parejas unidas sin errores previos obtienen la puntuación íntegra; los fallos penalizan objetivamente el ítem.</li>
+                <li>En los niveles analíticos de respuesta, cada casilla o desplegable correcto suma de forma proporcional hasta completar los 2 puntos del nivel.</li>
+            </ul>
+        </div>
+        <div id="botones-finales">
+            <button class="boton btn-volver" onclick="location.reload()">🔄 Reiniciar</button>
+            <button id="btn-generar-pdf" class="boton btn-pdf" style="display:none;" onclick="window.print()">📥 Generar Informe</button>
+        </div>
+    </div>
+
+    <script>
+        let modoActual = '';
+        let puntos = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0, j7: 0, j8: 0 };
+        const MAX = 2;
+        let matchState = {};
+        matchState[1] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Excelente! Distingues poliedros y cuerpos redondos.' };
+        matchState[2] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Muy bien! Conoces todos los elementos de los prismas.' };
+        matchState[4] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Perfecto! Dominas la estructura de las pirámides.' };
+        matchState[6] = { fig: null, pal: null, ok: 0, total: 3, fallos: {}, msg: '¡Fantástico! Identificas cilindro, cono y esfera.' };
+
+        function irPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+        function iniciarAventura(modo) { modoActual = modo; irPantalla('pantalla-juego1'); }
+        function selMatch(niv, tipo, el, cat) {
+            if (el.classList.contains('resuelto')) return;
+            let st = matchState[niv];
+            if (!(tipo in st.fallos)) st.fallos[tipo] = 0;
+            if (cat === 'fig') {
+                document.querySelectorAll('.fig-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.fig = { tipo, el };
+            } else {
+                document.querySelectorAll('.pal-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.pal = { tipo, el };
+            }
+            if (st.fig && st.pal) {
+                if (st.fig.tipo === st.pal.tipo) {
+                    st.fig.el.classList.add('resuelto'); st.pal.el.classList.add('resuelto');
+                    if (st.fallos[st.fig.tipo] === 0) puntos['j' + niv] += (MAX / st.total);
+                    st.ok++; st.fig = null; st.pal = null;
+                    if (st.ok === st.total) {
+                        puntos['j' + niv] = Math.min(2, Math.round(puntos['j' + niv] * 100) / 100);
+                        let m = document.getElementById('mensaje-j' + niv);
+                        m.textContent = st.msg; m.style.color = '#4caf50';
+                        document.getElementById('btn-sig-' + niv).style.display = 'block';
+                    }
+                } else {
+                    if (st.fig) st.fallos[st.fig.tipo] = (st.fallos[st.fig.tipo] || 0) + 1;
+                    el.classList.add('error-anim'); setTimeout(() => el.classList.remove('error-anim'), 400);
+                    st.fig = null; st.pal = null;
+                    document.querySelectorAll('#pantalla-juego' + niv + ' .item-match').forEach(x => x.classList.remove('seleccionado'));
+                }
+            }
+        }
+        function comprobarInputs(niv, okMsg) {
+            let aciertos = 0;
+            let campos = document.querySelectorAll('#pantalla-juego' + niv + ' .input-analisis, #pantalla-juego' + niv + ' .select-analisis');
+            let totalCampos = campos.length;
+            campos.forEach(c => {
+                let val = c.value.trim().toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                let corr = c.dataset.correct.toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                if (val === corr) { c.classList.remove('input-error'); c.classList.add('input-correcto'); aciertos++; }
+                else { c.classList.add('input-error'); setTimeout(() => c.classList.remove('input-error'), 400); }
+            });
+            puntos['j' + niv] = (aciertos / totalCampos) * MAX;
+            let m = document.getElementById('mensaje-j' + niv);
+            if (aciertos === totalCampos) {
+                puntos['j' + niv] = 2; m.textContent = okMsg; m.style.color = '#4caf50';
+                document.getElementById('btn-sig-' + niv).style.display = 'block';
+            } else {
+                m.textContent = 'Revisa las casillas marcadas en rojo. ¡Tú puedes!'; m.style.color = '#f44336';
+            }
+        }
+        function mostrarResultados() {
+            irPantalla('pantalla-resultados');
+            let totalSumado = Object.values(puntos).reduce((a, b) => a + b, 0);
+            let total = Math.max(0, Math.min(10, Math.round(((totalSumado / 16) * 10) * 10) / 10));
+            document.getElementById('nota-numero').textContent = `${total.toFixed(1)} / 10`;
+            let msjNota = document.getElementById('nota-mensaje');
+            if (total >= 9) { msjNota.textContent = "¡Sobresaliente! Dominas toda la Unidad 8. 💎"; msjNota.style.color = "#2e7d32"; }
+            else if (total >= 7) { msjNota.textContent = "¡Notable! Tienes muy bien asentados los saberes de la unidad. ⭐"; msjNota.style.color = "#00838f"; }
+            else if (total >= 5) { msjNota.textContent = "¡Bien! Sigue practicando los conceptos clave. 👍"; msjNota.style.color = "#f57c00"; }
+            else { msjNota.textContent = "Necesitas repasar los contenidos de la Unidad 8 e intentarlo de nuevo. 📚"; msjNota.style.color = "#d32f2f"; }
+            for (let i = 1; i <= 8; i++) document.getElementById('stat-j' + i).textContent = `${puntos['j' + i].toFixed(1)} / 2`;
+            if (modoActual === 'evaluacion') {
+                document.getElementById('caja-datos-alumno').style.display = 'block';
+                document.getElementById('btn-generar-pdf').style.display = 'inline-block';
+            }
+        }
+        function actualizarNombreImpresion() { document.getElementById('nombre-texto').textContent = document.getElementById('input-nombre-alumno').value; }
+    </script>
+</body>
+</html>

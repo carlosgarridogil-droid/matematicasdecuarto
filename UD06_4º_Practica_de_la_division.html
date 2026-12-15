@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de la división - 4º Primaria (Andalucía)</title>
+    <style>
+        /* --- CSS (DISEÑO Y ESTILOS IDÉNTICOS AL MODELO DE REFERENCIA) --- */
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #e0f7fa;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 { color: #006064; font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #00838f; }
+
+        .pantalla {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            max-width: 850px;
+            margin: 0 auto;
+            animation: aparecer 0.5s ease-in-out;
+        }
+
+        .pantalla.activa { display: flex; }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ESTILOS PANTALLA DE INICIO --- */
+        .panel-amarillo {
+            background-color: #fffde7;
+            border: 5px solid #fbc02d;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            box-shadow: 0px 8px 20px rgba(251, 192, 45, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .contenedor-titulo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .etiqueta-visual {
+            background-color: #ffeb3b;
+            color: #d32f2f;
+            border: 3px solid #f44336;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .etiqueta-visual.derecha { transform: rotate(5deg); color: #1976d2; border-color: #2196f3; }
+
+        .titulo-principal {
+            font-size: 46px;
+            font-weight: 900;
+            color: white;
+            text-shadow: -3px -3px 0 #00838f, 3px -3px 0 #00838f, -3px 3px 0 #00838f, 3px 3px 0 #00838f, 4px 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .curriculo-box {
+            background-color: white;
+            border-left: 6px solid #ff9800;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: inset 0px 0px 10px rgba(0,0,0,0.05);
+        }
+
+        .curriculo-box h3 { color: #e65100; margin-top: 0; font-size: 17px; margin-bottom: 4px;}
+        .curriculo-box p { font-size: 14px; color: #555; line-height: 1.4; margin-top: 0; margin-bottom: 10px; text-align: justify;}
+        
+        .iconos-3d { font-size: 50px; letter-spacing: 20px; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .firma { font-size: 18px; font-weight: bold; color: #5e35b1; margin-bottom: 20px; }
+
+        .contenedor-botones-inicio { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-entrenamiento { background-color: #4caf50; box-shadow: 0px 4px 0px #2e7d32; font-size: 22px; padding: 15px 30px; }
+        .btn-evaluacion { background-color: #f44336; box-shadow: 0px 4px 0px #c62828; font-size: 22px; padding: 15px 30px; }
+
+        /* Botones Generales */
+        .boton {
+            padding: 15px 30px; font-size: 20px; font-weight: bold; color: white;
+            border: none; border-radius: 10px; cursor: pointer; transition: transform 0.2s;
+            margin: 10px; font-family: 'Comic Sans MS', sans-serif;
+        }
+        .boton:hover { transform: scale(1.05); }
+        .boton:active { transform: scale(0.95); }
+        
+        .btn-juego { background-color: #ff9800; box-shadow: 0px 4px 0px #e65100; }
+        .btn-siguiente { background-color: #2196f3; box-shadow: 0px 4px 0px #1976d2; display: none; margin-top: 20px; font-size: 22px; animation: latir 1.5s infinite;}
+        .btn-volver { background-color: #757575; box-shadow: 0px 4px 0px #424242; font-size: 18px; margin-top: 20px; }
+        .btn-pdf { background-color: #e91e63; box-shadow: 0px 4px 0px #ad1457; font-size: 22px; }
+
+        @keyframes latir { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* Estilos Unir Columnas */
+        .contenedor-unir { display: flex; justify-content: space-around; width: 100%; margin-top: 20px; gap: 20px; }
+        .columna-unir { display: flex; flex-direction: column; gap: 15px; width: 46%; }
+        .item-match { padding: 12px; border: 4px solid #e0e0e0; border-radius: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; background-color: white; min-height: 75px; box-sizing: border-box; font-size: 17px; font-weight: bold; color: #006064; }
+        .palabra-match { border-radius: 30px; font-size: 16px; font-weight: bold; color: #5e35b1; border-color: #b39ddb; background-color: #f3e5f5; text-align: center; flex-direction: column; gap: 4px; padding: 12px;}
+        .palabra-match small { font-weight: normal; color: #444; font-size: 14px; }
+        .item-match.seleccionado { border-color: #ff9800; background-color: #fff3e0; box-shadow: 0 0 15px rgba(255, 152, 0, 0.5); transform: scale(1.05); }
+        .item-match.resuelto { border-color: #4caf50; background-color: #e8f5e9; opacity: 0.6; pointer-events: none; transform: scale(0.95); }
+
+        /* Estilos Tablas e Inputs */
+        .fila-analisis { display: flex; align-items: center; justify-content: space-between; background: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 15px 20px; margin-bottom: 15px; width: 95%; max-width: 800px; flex-wrap: wrap; gap: 10px;}
+        .caja-frase { font-size: 17px; font-weight: bold; color: #4a148c; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; text-align: left;}
+        .input-analisis { width: 95px; font-size: 19px; text-align: center; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 5px; outline: none; transition: 0.3s; background: white;}
+        .select-analisis { font-size: 16px; border: 3px solid #ab47bc; border-radius: 10px; font-family: 'Comic Sans MS'; padding: 6px 10px; outline: none; background: white; color: #4a148c; font-weight: bold; cursor: pointer; }
+        .input-analisis:focus, .select-analisis:focus { border-color: #ff9800; box-shadow: 0 0 10px #ff9800; }
+        .input-correcto { border-color: #4caf50 !important; background-color: #e8f5e9 !important; color: #2e7d32 !important; pointer-events: none;}
+        .input-error { border-color: #f44336 !important; background-color: #ffcdd2 !important; animation: vibrar 0.4s;}
+        .mensajes { font-size: 18px; font-weight: bold; margin-top: 10px; min-height: 25px; }
+
+        @keyframes vibrar { 0% { transform: translateX(0); } 25% { transform: translateX(-8px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-8px); } 100% { transform: translateX(0); } }
+        .error-anim { animation: vibrar 0.4s; border-color: #f44336 !important; background-color: #ffebee !important; }
+
+        /* Resultados e Informe */
+        .resultado-box { background-color: #f3e5f5; border: 4px solid #ce93d8; border-radius: 15px; padding: 20px; width: 80%; margin: 20px 0; }
+        .nota-final { font-size: 60px; font-weight: bold; color: #6a1b9a; margin: 10px 0; }
+        .lista-stats { text-align: left; font-size: 17px; list-style-type: none; padding: 0; width: 100%;}
+        .lista-stats li { margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 5px solid #ab47bc; display: flex; justify-content: space-between;}
+        
+        .datos-alumno { display: none; margin-top: 20px; padding: 20px; background-color: #e1bee7; border-radius: 10px; border: 2px dashed #9c27b0; }
+        .input-nombre { font-size: 20px; padding: 10px; border-radius: 8px; border: 2px solid #8e24aa; font-family: 'Comic Sans MS', sans-serif; text-align: center; width: 80%; max-width: 300px; margin-bottom: 15px;}
+
+        .rubrica-box { background-color: #e1f5fe; border-left: 6px solid #03a9f4; padding: 15px 20px; margin: 10px auto; border-radius: 10px; text-align: left; font-size: 14px; width: 90%; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        .rubrica-box h3 { color: #0277bd; margin-top: 0; font-size: 17px; }
+
+        @media print {
+            body { background-color: white; }
+            .pantalla { box-shadow: none; max-width: 100%; }
+            .boton, .btn-volver, #botones-finales, .instrucciones { display: none !important; }
+            #cabecera-impresion { display: block !important; }
+            #nombre-impresion { display: block !important; border-bottom: 2px solid #000; }
+            .fila-analisis { border: 2px solid #000; background: none; }
+            .input-analisis, .select-analisis { border: none; border-bottom: 1px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" class="pantalla activa">
+        <div class="panel-amarillo">
+            <div class="contenedor-titulo">
+                <div class="etiqueta-visual">4º PRIMARIA</div>
+                <h1 class="titulo-principal">Práctica de la división</h1>
+                <div class="etiqueta-visual derecha">Unidad 6 · Andalucía</div>
+            </div>
+            <div class="curriculo-box">
+                <h3>Competencia Específica 2 (LOMLOE - Orden 30 de mayo de 2023):</h3>
+                <p>Resolver situaciones problematizadas, aplicando diferentes técnicas, estrategias y formas de razonamiento, para explorar distintas maneras de proceder, obtener soluciones y asegurar su validez desde un punto de vista formal y en relación con el contexto planteado.</p>
+                <h3>Criterio de Evaluación 2.3 (2.º Ciclo):</h3>
+                <p><b>MAT.2.2.3.</b> Demostrar la corrección matemática de las soluciones de un problema, realizando divisiones con divisor de dos cifras, divisiones con ceros finales, propiedad de la división exacta y operaciones combinadas.</p>
+            </div>
+            <div class="iconos-3d">➗ 🎯 🧮</div>
+            <div class="firma">Matemáticas 4º Primaria · Proyecto Construyendo Mundos</div>
+            <div class="contenedor-botones-inicio">
+                <button class="boton btn-entrenamiento" onclick="iniciarAventura('entrenamiento')">🕹️ Modo Entrenamiento</button>
+                <button class="boton btn-evaluacion" onclick="iniciarAventura('evaluacion')">📝 Modo Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-juego1" class="pantalla">
+        <h2>Nivel 1: Divisor de 2 cifras (2 primeras cifras ≥ divisor)</h2>
+        <p class="instrucciones">2️⃣ Calcula el cociente exacto de cada división entre dos cifras.</p>
+        <div class="fila-analisis">
+            <span>480 : 12 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="40"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>675 : 15 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="45"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>864 : 24 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="36"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>992 : 31 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="32"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(1, '¡Excelente! Comienzas con muy buen pie la división entre 2 cifras.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j1"></p>
+        <button id="btn-sig-1" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego2')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego2" class="pantalla">
+        <h2>Nivel 2: Divisor de 2 cifras (tomando 3 cifras)</h2>
+        <p class="instrucciones">3️⃣ Toma las tres primeras cifras del dividendo y calcula el cociente.</p>
+        <div class="fila-analisis">
+            <span>1.440 : 32 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="45"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>2.184 : 42 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="52"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>3.456 : 54 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="64"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>4.536 : 63 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="72"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(2, '¡Genial! Dominas las divisiones tomando tres cifras.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j2"></p>
+        <button id="btn-sig-2" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego3')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego3" class="pantalla">
+        <h2>Nivel 3: Divisiones entre 2 cifras con ceros en el cociente</h2>
+        <p class="instrucciones">0️⃣ Recuerda escribir 0 en el cociente cuando no puedas repartir.</p>
+        <div class="fila-analisis">
+            <span>2.496 : 24 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="104"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>6.496 : 32 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="203"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>9.225 : 45 =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="205"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(3, '¡Perfecto! Dominas los ceros en el cociente con 2 cifras.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j3"></p>
+        <button id="btn-sig-3" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego4')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego4" class="pantalla">
+        <h2>Nivel 4: Divisiones con ceros finales (Propiedad fundamental)</h2>
+        <p class="instrucciones">✂️ Suprime el mismo número de ceros en el dividendo y en el divisor y divide.</p>
+        <div class="fila-analisis">
+            <span>3.600 : 40 → (360 : 4) =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="90"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>5.400 : 600 → (54 : 6) =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="9"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>8.400 : 120 → (840 : 12) =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="70"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>45.000 : 500 → (450 : 5) =</span>
+            <div class="caja-frase">Cociente: <input type="number" class="input-analisis" data-correct="90"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(4, '¡Muy bien! Simplificas ceros con total seguridad.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j4"></p>
+        <button id="btn-sig-4" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego5')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego5" class="pantalla">
+        <h2>Nivel 5: Propiedad de la división exacta</h2>
+        <p class="instrucciones">⚖️ Si multiplicamos o dividimos D y d por el mismo número, el cociente no varía.</p>
+        <div class="contenedor-unir">
+            <div class="columna-unir">
+                <div class="item-match fig-j5" onclick="selMatch(5, 'e1', this, 'fig')">24 : 6 = 4 (× 2)</div>
+                <div class="item-match fig-j5" onclick="selMatch(5, 'e2', this, 'fig')">36 : 9 = 4 (× 3)</div>
+                <div class="item-match fig-j5" onclick="selMatch(5, 'e3', this, 'fig')">120 : 30 = 4 (: 10)</div>
+                <div class="item-match fig-j5" onclick="selMatch(5, 'e4', this, 'fig')">200 : 40 = 5 (: 20)</div>
+            </div>
+            <div class="columna-unir">
+                <div class="item-match palabra-match pal-j5" onclick="selMatch(5, 'e2', this, 'pal')"><b>108 : 27 = 4</b><small>Cociente invariable: 4</small></div>
+                <div class="item-match palabra-match pal-j5" onclick="selMatch(5, 'e4', this, 'pal')"><b>10 : 2 = 5</b><small>Cociente invariable: 5</small></div>
+                <div class="item-match palabra-match pal-j5" onclick="selMatch(5, 'e1', this, 'pal')"><b>48 : 12 = 4</b><small>Cociente invariable: 4</small></div>
+                <div class="item-match palabra-match pal-j5" onclick="selMatch(5, 'e3', this, 'pal')"><b>12 : 3 = 4</b><small>Cociente invariable: 4</small></div>
+            </div>
+        </div>
+        <p class="mensajes" id="mensaje-j5"></p>
+        <button id="btn-sig-5" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego6')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego6" class="pantalla">
+        <h2>Nivel 6: Operaciones combinadas (Jerarquía)</h2>
+        <p class="instrucciones">⚡ Calcula primero paréntesis, después multiplicaciones/divisiones y al final sumas/restas.</p>
+        <div class="fila-analisis">
+            <span>20 + 36 : 4 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="29"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>(20 + 36) : 4 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="14"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>50 − 6 × 7 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="8"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>48 : (10 − 4) + 5 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="13"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(6, '¡Impresionante! Respetas perfectamente la jerarquía de operaciones.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j6"></p>
+        <button id="btn-sig-6" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego7')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego7" class="pantalla">
+        <h2>Nivel 7: Estrategias de cálculo mental</h2>
+        <p class="instrucciones">🧮 Aplica estrategias mentales para dividir con rapidez.</p>
+        <div class="fila-analisis">
+            <span>140 : 5 = (140 × 2) : 10 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="28"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>320 : 20 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="16"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>450 : 50 =</span>
+            <div class="caja-frase">Resultado: <input type="number" class="input-analisis" data-correct="9"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(7, '¡Genial! Tu cálculo mental es rapidísimo.')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j7"></p>
+        <button id="btn-sig-7" class="boton btn-siguiente" onclick="irPantalla('pantalla-juego8')">Siguiente Nivel ➡️</button>
+    </div>
+
+    <div id="pantalla-juego8" class="pantalla">
+        <h2>Nivel 8: Problemas de varias operaciones</h2>
+        <p class="instrucciones">🚌 Resuelve cada problema interpretando bien el enunciado.</p>
+        <div class="fila-analisis">
+            <span>En un almacén hay 1.296 botellas en cajas de 24. Si venden 19 cajas, ¿cuántas quedan?</span>
+            <div class="caja-frase">Cajas: <input type="number" class="input-analisis" data-correct="35"></div>
+        </div>
+        <div class="fila-analisis">
+            <span>Un colegio de 432 alumnos va de excursión en autobuses de 36 plazas. ¿Cuántos autobuses necesitan?</span>
+            <div class="caja-frase">Autobuses: <input type="number" class="input-analisis" data-correct="12"></div>
+        </div>
+        <button class="boton btn-juego" onclick="comprobarInputs(8, '¡Reto superado! Dominas la Unidad 6. 🏆')">¡Comprobar!</button>
+        <p class="mensajes" id="mensaje-j8"></p>
+        <button id="btn-sig-8" class="boton btn-siguiente" style="background-color: #9c27b0; box-shadow: 0px 4px 0px #6a1b9a;" onclick="mostrarResultados()">Ver Resultados Finales 🏆</button>
+    </div>
+
+    <div id="pantalla-resultados" class="pantalla">
+        <div style="display:none;" id="cabecera-impresion">
+            <h1>INFORME DE EVALUACIÓN - UNIDAD 6</h1>
+            <h2>Matemáticas 4º de Primaria (Andalucía) - Práctica de la división</h2>
+        </div>
+        <h1 id="titulo-resultados">¡Reto Superado!</h1>
+        <div id="caja-datos-alumno" class="datos-alumno">
+            <input type="text" id="input-nombre-alumno" class="input-nombre" placeholder="Escribe tu nombre y apellidos" onkeyup="actualizarNombreImpresion()">
+            <div id="nombre-impresion"><b>ALUMNO/A:</b> <span id="nombre-texto"></span></div>
+        </div>
+        <div class="resultado-box">
+            <div class="nota-final" id="nota-numero">-- / 10</div>
+            <p id="nota-mensaje"></p>
+        </div>
+        <h2>Estadísticas por nivel (Unidad 6):</h2>
+        <ul class="lista-stats">
+            <li><span>2️⃣ Nivel 1: Divisor de 2 cifras (2 primeras):</span> <span id="stat-j1">0/2</span></li>
+            <li><span>3️⃣ Nivel 2: Divisor de 2 cifras (3 primeras):</span> <span id="stat-j2">0/2</span></li>
+            <li><span>0️⃣ Nivel 3: Ceros en el cociente (2 cifras):</span> <span id="stat-j3">0/2</span></li>
+            <li><span>✂️ Nivel 4: Suprimir ceros finales:</span> <span id="stat-j4">0/2</span></li>
+            <li><span>⚖️ Nivel 5: Propiedad de la división exacta:</span> <span id="stat-j5">0/2</span></li>
+            <li><span>⚡ Nivel 6: Operaciones combinadas:</span> <span id="stat-j6">0/2</span></li>
+            <li><span>🧮 Nivel 7: Cálculo mental (: 5, : 20, : 50):</span> <span id="stat-j7">0/2</span></li>
+            <li><span>🚌 Nivel 8: Problemas con divisor de 2 cifras:</span> <span id="stat-j8">0/2</span></li>
+        </ul>
+        <div class="rubrica-box">
+            <h3>Criterios de Calificación (MAT.2.2.3.):</h3>
+            <ul>
+                <li>Cada uno de los 8 niveles evalúa un saber básico de la Unidad 6 (2 puntos por nivel, escalados proporcionalmente a una calificación final sobre 10).</li>
+                <li>En los niveles interactivos de asociación, las parejas unidas sin errores previos obtienen la puntuación íntegra; los fallos penalizan objetivamente el ítem.</li>
+                <li>En los niveles analíticos de respuesta, cada casilla o desplegable correcto suma de forma proporcional hasta completar los 2 puntos del nivel.</li>
+            </ul>
+        </div>
+        <div id="botones-finales">
+            <button class="boton btn-volver" onclick="location.reload()">🔄 Reiniciar</button>
+            <button id="btn-generar-pdf" class="boton btn-pdf" style="display:none;" onclick="window.print()">📥 Generar Informe</button>
+        </div>
+    </div>
+
+    <script>
+        let modoActual = '';
+        let puntos = { j1: 0, j2: 0, j3: 0, j4: 0, j5: 0, j6: 0, j7: 0, j8: 0 };
+        const MAX = 2;
+        let matchState = {};
+        matchState[5] = { fig: null, pal: null, ok: 0, total: 4, fallos: {}, msg: '¡Fantástico! Comprendes la propiedad de la división exacta.' };
+
+        function irPantalla(id) {
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById(id).classList.add('activa');
+            window.scrollTo(0, 0);
+        }
+        function iniciarAventura(modo) { modoActual = modo; irPantalla('pantalla-juego1'); }
+        function selMatch(niv, tipo, el, cat) {
+            if (el.classList.contains('resuelto')) return;
+            let st = matchState[niv];
+            if (!(tipo in st.fallos)) st.fallos[tipo] = 0;
+            if (cat === 'fig') {
+                document.querySelectorAll('.fig-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.fig = { tipo, el };
+            } else {
+                document.querySelectorAll('.pal-j' + niv).forEach(x => x.classList.remove('seleccionado'));
+                el.classList.add('seleccionado'); st.pal = { tipo, el };
+            }
+            if (st.fig && st.pal) {
+                if (st.fig.tipo === st.pal.tipo) {
+                    st.fig.el.classList.add('resuelto'); st.pal.el.classList.add('resuelto');
+                    if (st.fallos[st.fig.tipo] === 0) puntos['j' + niv] += (MAX / st.total);
+                    st.ok++; st.fig = null; st.pal = null;
+                    if (st.ok === st.total) {
+                        puntos['j' + niv] = Math.min(2, Math.round(puntos['j' + niv] * 100) / 100);
+                        let m = document.getElementById('mensaje-j' + niv);
+                        m.textContent = st.msg; m.style.color = '#4caf50';
+                        document.getElementById('btn-sig-' + niv).style.display = 'block';
+                    }
+                } else {
+                    if (st.fig) st.fallos[st.fig.tipo] = (st.fallos[st.fig.tipo] || 0) + 1;
+                    el.classList.add('error-anim'); setTimeout(() => el.classList.remove('error-anim'), 400);
+                    st.fig = null; st.pal = null;
+                    document.querySelectorAll('#pantalla-juego' + niv + ' .item-match').forEach(x => x.classList.remove('seleccionado'));
+                }
+            }
+        }
+        function comprobarInputs(niv, okMsg) {
+            let aciertos = 0;
+            let campos = document.querySelectorAll('#pantalla-juego' + niv + ' .input-analisis, #pantalla-juego' + niv + ' .select-analisis');
+            let totalCampos = campos.length;
+            campos.forEach(c => {
+                let val = c.value.trim().toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                let corr = c.dataset.correct.toLowerCase().replace(',', '.').replace(/\s+/g, '');
+                if (val === corr) { c.classList.remove('input-error'); c.classList.add('input-correcto'); aciertos++; }
+                else { c.classList.add('input-error'); setTimeout(() => c.classList.remove('input-error'), 400); }
+            });
+            puntos['j' + niv] = (aciertos / totalCampos) * MAX;
+            let m = document.getElementById('mensaje-j' + niv);
+            if (aciertos === totalCampos) {
+                puntos['j' + niv] = 2; m.textContent = okMsg; m.style.color = '#4caf50';
+                document.getElementById('btn-sig-' + niv).style.display = 'block';
+            } else {
+                m.textContent = 'Revisa las casillas marcadas en rojo. ¡Tú puedes!'; m.style.color = '#f44336';
+            }
+        }
+        function mostrarResultados() {
+            irPantalla('pantalla-resultados');
+            let totalSumado = Object.values(puntos).reduce((a, b) => a + b, 0);
+            let total = Math.max(0, Math.min(10, Math.round(((totalSumado / 16) * 10) * 10) / 10));
+            document.getElementById('nota-numero').textContent = `${total.toFixed(1)} / 10`;
+            let msjNota = document.getElementById('nota-mensaje');
+            if (total >= 9) { msjNota.textContent = "¡Sobresaliente! Dominas toda la Unidad 6. 💎"; msjNota.style.color = "#2e7d32"; }
+            else if (total >= 7) { msjNota.textContent = "¡Notable! Tienes muy bien asentados los saberes de la unidad. ⭐"; msjNota.style.color = "#00838f"; }
+            else if (total >= 5) { msjNota.textContent = "¡Bien! Sigue practicando los conceptos clave. 👍"; msjNota.style.color = "#f57c00"; }
+            else { msjNota.textContent = "Necesitas repasar los contenidos de la Unidad 6 e intentarlo de nuevo. 📚"; msjNota.style.color = "#d32f2f"; }
+            for (let i = 1; i <= 8; i++) document.getElementById('stat-j' + i).textContent = `${puntos['j' + i].toFixed(1)} / 2`;
+            if (modoActual === 'evaluacion') {
+                document.getElementById('caja-datos-alumno').style.display = 'block';
+                document.getElementById('btn-generar-pdf').style.display = 'inline-block';
+            }
+        }
+        function actualizarNombreImpresion() { document.getElementById('nombre-texto').textContent = document.getElementById('input-nombre-alumno').value; }
+    </script>
+</body>
+</html>
